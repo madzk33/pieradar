@@ -171,3 +171,65 @@ export type Pie = typeof pies.$inferSelect;
 export type PieHolding = typeof pieHoldings.$inferSelect;
 export type Instrument = typeof instruments.$inferSelect;
 export type PieMetrics = typeof pieMetrics.$inferSelect;
+
+// ─── v2 research engine ──────────────────────────────────────────────────────
+// Kept separate from the pie tables on purpose: research only ever uses real
+// provider data, even when the pie engine runs on simulated prices locally.
+
+/** Daily closes (+ volume) for the research universe, always from a real provider. */
+export const researchPrices = pgTable(
+  "research_prices",
+  {
+    symbol: text("symbol").notNull(), // provider symbol, e.g. SAP.DE
+    day: date("day").notNull(),
+    close: doublePrecision("close").notNull(), // split/dividend adjusted
+    volume: doublePrecision("volume"),
+  },
+  (t) => [primaryKey({ columns: [t.symbol, t.day] })],
+);
+
+/** Fundamental and valuation time series, long format: one row per metric per period. */
+export const researchFundamentals = pgTable(
+  "research_fundamentals",
+  {
+    symbol: text("symbol").notNull(),
+    metric: text("metric").notNull(), // e.g. annualTotalRevenue, trailingPeRatio
+    asOf: date("as_of").notNull(),
+    value: doublePrecision("value").notNull(),
+    currency: text("currency"),
+  },
+  (t) => [primaryKey({ columns: [t.symbol, t.metric, t.asOf] })],
+);
+
+/** When each dataset was last fetched, for freshness checks and incremental updates. */
+export const researchFetches = pgTable(
+  "research_fetches",
+  {
+    symbol: text("symbol").notNull(),
+    kind: text("kind").notNull(), // prices | fundamentals
+    fetchedAt: timestamp("fetched_at", { withTimezone: true }).notNull(),
+    status: text("status").notNull(), // ok | empty | error
+    error: text("error"),
+    /** Provider metadata, e.g. { currency: "GBp", exchange: "LSE" }. */
+    meta: jsonb("meta").$type<Record<string, string | number | null>>(),
+  },
+  (t) => [primaryKey({ columns: [t.symbol, t.kind] })],
+);
+
+/** One allocation research run: inputs, real progress stages, and the full result. */
+export const researchRuns = pgTable(
+  "research_runs",
+  {
+    id: text("id").primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    status: text("status").notNull().default("running"), // running | done | error
+    params: jsonb("params").notNull(),
+    stages: jsonb("stages").$type<{ key: string; label: string; startedAt: string; finishedAt?: string; detail?: string }[]>().notNull().default([]),
+    result: jsonb("result"),
+    error: text("error"),
+    configVersion: text("config_version").notNull(),
+    savedName: text("saved_name"),
+    savedAt: timestamp("saved_at", { withTimezone: true }),
+  },
+  (t) => [index("research_runs_saved_idx").on(t.savedAt)],
+);

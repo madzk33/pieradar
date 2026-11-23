@@ -4,16 +4,17 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
-import { Compass, Trophy, Star, ArrowLeftRight, Activity, X, BarChart3, Plus } from "lucide-react";
+import { Compass, Trophy, Star, ArrowLeftRight, Activity, X, BarChart3, Plus, Sparkles } from "lucide-react";
 import { useCollections } from "./collections";
 import { LiveStatus } from "./live-status";
 
 const NAV = [
   { href: "/", label: "Discover", icon: Compass, mobile: true },
+  { href: "/allocate", label: "Allocate", icon: Sparkles, mobile: true },
   { href: "/stocks", label: "Stocks", icon: BarChart3, mobile: true },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy, mobile: true },
   { href: "/watchlist", label: "Watchlist", icon: Star, mobile: true },
-  { href: "/compare", label: "Compare", icon: ArrowLeftRight, mobile: true },
+  { href: "/compare", label: "Compare", icon: ArrowLeftRight, mobile: false },
   { href: "/status", label: "Status", icon: Activity, mobile: false },
 ];
 
@@ -40,7 +41,7 @@ export function TopNav() {
   const path = usePathname();
   const { watchlist, compare } = useCollections();
   return (
-    <header className="sticky top-0 z-40 hidden border-b border-line bg-bg/85 backdrop-blur-xl md:block">
+    <header className="sticky top-0 z-40 hidden border-b border-line bg-bg/85 backdrop-blur-xl md:block print:!hidden">
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-8 px-6">
         <Brand />
         <nav className="flex items-center gap-1">
@@ -80,7 +81,7 @@ export function TopNav() {
 
 export function MobileHeader() {
   return (
-    <header className="sticky top-0 z-40 flex h-12 items-center justify-between border-b border-line bg-bg/85 px-4 backdrop-blur-xl md:hidden">
+    <header className="sticky top-0 z-40 flex h-12 items-center justify-between border-b border-line bg-bg/85 px-4 backdrop-blur-xl md:hidden print:hidden">
       <Brand />
       <div className="flex items-center gap-3">
         <LiveStatus compact />
@@ -95,7 +96,7 @@ export function MobileHeader() {
 export function BottomTabs() {
   const path = usePathname();
   return (
-    <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 backdrop-blur-xl md:hidden">
+    <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 backdrop-blur-xl md:hidden print:hidden">
       <div className="grid h-14 grid-cols-5">
         {NAV.filter((n) => n.mobile).map((n) => {
           const active = isActive(path, n.href);

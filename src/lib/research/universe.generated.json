@@ -1,0 +1,3296 @@
+[
+ {
+  "id": "AAPL",
+  "local": "AAPL",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Apple",
+  "t212Ticker": "AAPL_US_EQ"
+ },
+ {
+  "id": "MSFT",
+  "local": "MSFT",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Microsoft",
+  "t212Ticker": "MSFT_US_EQ"
+ },
+ {
+  "id": "NVDA",
+  "local": "NVDA",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Nvidia",
+  "t212Ticker": "NVDA_US_EQ"
+ },
+ {
+  "id": "AVGO",
+  "local": "AVGO",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Broadcom",
+  "t212Ticker": "AVGO_US_EQ"
+ },
+ {
+  "id": "ORCL",
+  "local": "ORCL",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Oracle",
+  "t212Ticker": "ORCL_US_EQ"
+ },
+ {
+  "id": "CRM",
+  "local": "CRM",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Salesforce",
+  "t212Ticker": "CRM_US_EQ"
+ },
+ {
+  "id": "AMD",
+  "local": "AMD",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Advanced Micro Devices",
+  "t212Ticker": "AMD_US_EQ"
+ },
+ {
+  "id": "ADBE",
+  "local": "ADBE",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Adobe",
+  "t212Ticker": "ADBE_US_EQ"
+ },
+ {
+  "id": "CSCO",
+  "local": "CSCO",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Cisco Systems",
+  "t212Ticker": "CSCO_US_EQ"
+ },
+ {
+  "id": "ACN",
+  "local": "ACN",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Accenture",
+  "t212Ticker": "ACN_US_EQ"
+ },
+ {
+  "id": "INTU",
+  "local": "INTU",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Intuit",
+  "t212Ticker": "INTU_US_EQ"
+ },
+ {
+  "id": "TXN",
+  "local": "TXN",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Texas Instruments",
+  "t212Ticker": "TXN_US_EQ"
+ },
+ {
+  "id": "QCOM",
+  "local": "QCOM",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Qualcomm",
+  "t212Ticker": "QCOM_US_EQ"
+ },
+ {
+  "id": "IBM",
+  "local": "IBM",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "IBM",
+  "t212Ticker": "IBM_US_EQ"
+ },
+ {
+  "id": "NOW",
+  "local": "NOW",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "ServiceNow",
+  "t212Ticker": "NOW_US_EQ"
+ },
+ {
+  "id": "AMAT",
+  "local": "AMAT",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Applied Materials",
+  "t212Ticker": "AMAT_US_EQ"
+ },
+ {
+  "id": "MU",
+  "local": "MU",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Micron Technology",
+  "t212Ticker": "MU_US_EQ"
+ },
+ {
+  "id": "LRCX",
+  "local": "LRCX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Lam Research",
+  "t212Ticker": "LRCX_US_EQ"
+ },
+ {
+  "id": "KLAC",
+  "local": "KLAC",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "KLA",
+  "t212Ticker": "KLAC_US_EQ"
+ },
+ {
+  "id": "ADI",
+  "local": "ADI",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Analog Devices",
+  "t212Ticker": "ADI_US_EQ"
+ },
+ {
+  "id": "PANW",
+  "local": "PANW",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Palo Alto Networks",
+  "t212Ticker": "PANW_US_EQ"
+ },
+ {
+  "id": "CRWD",
+  "local": "CRWD",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Crowdstrike",
+  "t212Ticker": "CRWD_US_EQ"
+ },
+ {
+  "id": "SNPS",
+  "local": "SNPS",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Synopsys",
+  "t212Ticker": "SNPS_US_EQ"
+ },
+ {
+  "id": "CDNS",
+  "local": "CDNS",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Cadence Design Systems",
+  "t212Ticker": "CDNS_US_EQ"
+ },
+ {
+  "id": "ANET",
+  "local": "ANET",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Arista Networks",
+  "t212Ticker": "ANET_US_EQ"
+ },
+ {
+  "id": "INTC",
+  "local": "INTC",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Intel",
+  "t212Ticker": "INTC_US_EQ"
+ },
+ {
+  "id": "MRVL",
+  "local": "MRVL",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Marvell Technology",
+  "t212Ticker": "MRVL_US_EQ"
+ },
+ {
+  "id": "PLTR",
+  "local": "PLTR",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Palantir",
+  "t212Ticker": "PLTR_US_EQ"
+ },
+ {
+  "id": "ADP",
+  "local": "ADP",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Automatic Data Processing",
+  "t212Ticker": "ADP_US_EQ"
+ },
+ {
+  "id": "GOOGL",
+  "local": "GOOGL",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Alphabet (Class A)",
+  "t212Ticker": "GOOGL_US_EQ"
+ },
+ {
+  "id": "META",
+  "local": "META",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Meta Platforms",
+  "t212Ticker": "FB_US_EQ"
+ },
+ {
+  "id": "NFLX",
+  "local": "NFLX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Netflix",
+  "t212Ticker": "NFLX_US_EQ"
+ },
+ {
+  "id": "TMUS",
+  "local": "TMUS",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "T-Mobile US",
+  "t212Ticker": "TMUS_US_EQ"
+ },
+ {
+  "id": "VZ",
+  "local": "VZ",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Verizon Communications",
+  "t212Ticker": "VZ_US_EQ"
+ },
+ {
+  "id": "T",
+  "local": "T",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "AT&T",
+  "t212Ticker": "T_US_EQ"
+ },
+ {
+  "id": "CMCSA",
+  "local": "CMCSA",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Comcast",
+  "t212Ticker": "CMCSA_US_EQ"
+ },
+ {
+  "id": "DIS",
+  "local": "DIS",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Walt Disney",
+  "t212Ticker": "DIS_US_EQ"
+ },
+ {
+  "id": "AMZN",
+  "local": "AMZN",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Amazon",
+  "t212Ticker": "AMZN_US_EQ"
+ },
+ {
+  "id": "TSLA",
+  "local": "TSLA",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Tesla",
+  "t212Ticker": "TSLA_US_EQ"
+ },
+ {
+  "id": "HD",
+  "local": "HD",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Home Depot",
+  "t212Ticker": "HD_US_EQ"
+ },
+ {
+  "id": "MCD",
+  "local": "MCD",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "McDonald's",
+  "t212Ticker": "MCD_US_EQ"
+ },
+ {
+  "id": "LOW",
+  "local": "LOW",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Lowe's",
+  "t212Ticker": "LOW_US_EQ"
+ },
+ {
+  "id": "BKNG",
+  "local": "BKNG",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Booking",
+  "t212Ticker": "PCLN_US_EQ"
+ },
+ {
+  "id": "SBUX",
+  "local": "SBUX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Starbucks",
+  "t212Ticker": "SBUX_US_EQ"
+ },
+ {
+  "id": "NKE",
+  "local": "NKE",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Nike",
+  "t212Ticker": "NKE_US_EQ"
+ },
+ {
+  "id": "TJX",
+  "local": "TJX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "TJX Companies",
+  "t212Ticker": "TJX_US_EQ"
+ },
+ {
+  "id": "ABNB",
+  "local": "ABNB",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Airbnb",
+  "t212Ticker": "ABNB_US_EQ"
+ },
+ {
+  "id": "UBER",
+  "local": "UBER",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Uber Technologies",
+  "t212Ticker": "UBER_US_EQ"
+ },
+ {
+  "id": "GM",
+  "local": "GM",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "General Motors",
+  "t212Ticker": "GM_US_EQ"
+ },
+ {
+  "id": "F",
+  "local": "F",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Ford Motor",
+  "t212Ticker": "F_US_EQ"
+ },
+ {
+  "id": "CMG",
+  "local": "CMG",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Chipotle Mexican Grill",
+  "t212Ticker": "CMG_US_EQ"
+ },
+ {
+  "id": "ORLY",
+  "local": "ORLY",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "O'Reilly Automotive",
+  "t212Ticker": "ORLY_US_EQ"
+ },
+ {
+  "id": "WMT",
+  "local": "WMT",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Walmart",
+  "t212Ticker": "WMT_US_EQ"
+ },
+ {
+  "id": "COST",
+  "local": "COST",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Costco Wholesale",
+  "t212Ticker": "COST_US_EQ"
+ },
+ {
+  "id": "PG",
+  "local": "PG",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Procter & Gamble",
+  "t212Ticker": "PG_US_EQ"
+ },
+ {
+  "id": "KO",
+  "local": "KO",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Coca-Cola",
+  "t212Ticker": "KO_US_EQ"
+ },
+ {
+  "id": "PEP",
+  "local": "PEP",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "PepsiCo",
+  "t212Ticker": "PEP_US_EQ"
+ },
+ {
+  "id": "PM",
+  "local": "PM",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Philip Morris International",
+  "t212Ticker": "PM_US_EQ"
+ },
+ {
+  "id": "MO",
+  "local": "MO",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Altria",
+  "t212Ticker": "MO_US_EQ"
+ },
+ {
+  "id": "MDLZ",
+  "local": "MDLZ",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Mondelez International",
+  "t212Ticker": "MDLZ_US_EQ"
+ },
+ {
+  "id": "CL",
+  "local": "CL",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Colgate-Palmolive",
+  "t212Ticker": "CL_US_EQ"
+ },
+ {
+  "id": "LLY",
+  "local": "LLY",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Eli Lilly & Co",
+  "t212Ticker": "LLY_US_EQ"
+ },
+ {
+  "id": "UNH",
+  "local": "UNH",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "UnitedHealth",
+  "t212Ticker": "UNH_US_EQ"
+ },
+ {
+  "id": "JNJ",
+  "local": "JNJ",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Johnson & Johnson",
+  "t212Ticker": "JNJ_US_EQ"
+ },
+ {
+  "id": "ABBV",
+  "local": "ABBV",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "AbbVie",
+  "t212Ticker": "ABBV_US_EQ"
+ },
+ {
+  "id": "MRK",
+  "local": "MRK",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Merck & Co",
+  "t212Ticker": "MRK_US_EQ"
+ },
+ {
+  "id": "TMO",
+  "local": "TMO",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Thermo Fisher Scientific",
+  "t212Ticker": "TMO_US_EQ"
+ },
+ {
+  "id": "ABT",
+  "local": "ABT",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Abbott Laboratories",
+  "t212Ticker": "ABT_US_EQ"
+ },
+ {
+  "id": "DHR",
+  "local": "DHR",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Danaher",
+  "t212Ticker": "DHR_US_EQ"
+ },
+ {
+  "id": "ISRG",
+  "local": "ISRG",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Intuitive Surgical",
+  "t212Ticker": "ISRG_US_EQ"
+ },
+ {
+  "id": "AMGN",
+  "local": "AMGN",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Amgen",
+  "t212Ticker": "AMGN_US_EQ"
+ },
+ {
+  "id": "PFE",
+  "local": "PFE",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Pfizer",
+  "t212Ticker": "PFE_US_EQ"
+ },
+ {
+  "id": "SYK",
+  "local": "SYK",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Stryker",
+  "t212Ticker": "SYK_US_EQ"
+ },
+ {
+  "id": "BMY",
+  "local": "BMY",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Bristol-Myers Squibb",
+  "t212Ticker": "BMY_US_EQ"
+ },
+ {
+  "id": "GILD",
+  "local": "GILD",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Gilead Sciences",
+  "t212Ticker": "GILD_US_EQ"
+ },
+ {
+  "id": "MDT",
+  "local": "MDT",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Medtronic",
+  "t212Ticker": "MDT_US_EQ"
+ },
+ {
+  "id": "VRTX",
+  "local": "VRTX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Vertex Pharmaceuticals",
+  "t212Ticker": "VRTX_US_EQ"
+ },
+ {
+  "id": "ELV",
+  "local": "ELV",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Elevance Health",
+  "t212Ticker": "ANTM_US_EQ"
+ },
+ {
+  "id": "CVS",
+  "local": "CVS",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "CVS Health",
+  "t212Ticker": "CVS_US_EQ"
+ },
+ {
+  "id": "REGN",
+  "local": "REGN",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Regeneron Pharmaceuticals",
+  "t212Ticker": "REGN_US_EQ"
+ },
+ {
+  "id": "BSX",
+  "local": "BSX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Boston Scientific",
+  "t212Ticker": "BSX_US_EQ"
+ },
+ {
+  "id": "BRK-B",
+  "local": "BRK.B",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Berkshire Hathaway (Class B)",
+  "t212Ticker": "BRK_B_US_EQ"
+ },
+ {
+  "id": "JPM",
+  "local": "JPM",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "JPMorgan Chase & Co",
+  "t212Ticker": "JPM_US_EQ"
+ },
+ {
+  "id": "V",
+  "local": "V",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Visa",
+  "t212Ticker": "V_US_EQ"
+ },
+ {
+  "id": "MA",
+  "local": "MA",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Mastercard",
+  "t212Ticker": "MA_US_EQ"
+ },
+ {
+  "id": "BAC",
+  "local": "BAC",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Bank of America",
+  "t212Ticker": "BAC_US_EQ"
+ },
+ {
+  "id": "WFC",
+  "local": "WFC",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Wells Fargo",
+  "t212Ticker": "WFC_US_EQ"
+ },
+ {
+  "id": "GS",
+  "local": "GS",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Goldman Sachs",
+  "t212Ticker": "GS_US_EQ"
+ },
+ {
+  "id": "MS",
+  "local": "MS",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Morgan Stanley",
+  "t212Ticker": "MS_US_EQ"
+ },
+ {
+  "id": "AXP",
+  "local": "AXP",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "American Express",
+  "t212Ticker": "AXP_US_EQ"
+ },
+ {
+  "id": "SPGI",
+  "local": "SPGI",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "S&P Global",
+  "t212Ticker": "SPGI_US_EQ"
+ },
+ {
+  "id": "BLK",
+  "local": "BLK",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "BlackRock",
+  "t212Ticker": "BLK_US_EQ"
+ },
+ {
+  "id": "C",
+  "local": "C",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Citigroup",
+  "t212Ticker": "C_US_EQ"
+ },
+ {
+  "id": "SCHW",
+  "local": "SCHW",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Charles Schwab",
+  "t212Ticker": "SCHW_US_EQ"
+ },
+ {
+  "id": "CB",
+  "local": "CB",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Chubb",
+  "t212Ticker": "CB_US_EQ"
+ },
+ {
+  "id": "PGR",
+  "local": "PGR",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Progressive",
+  "t212Ticker": "PGR_US_EQ"
+ },
+ {
+  "id": "PYPL",
+  "local": "PYPL",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "PayPal",
+  "t212Ticker": "PYPL_US_EQ"
+ },
+ {
+  "id": "USB",
+  "local": "USB",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "US Bancorp",
+  "t212Ticker": "USB_US_EQ"
+ },
+ {
+  "id": "CAT",
+  "local": "CAT",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Caterpillar",
+  "t212Ticker": "CAT_US_EQ"
+ },
+ {
+  "id": "GE",
+  "local": "GE",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "GE Aerospace",
+  "t212Ticker": "GE_US_EQ"
+ },
+ {
+  "id": "RTX",
+  "local": "RTX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "RTX",
+  "t212Ticker": "UTX_US_EQ"
+ },
+ {
+  "id": "HON",
+  "local": "HON",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Honeywell International",
+  "t212Ticker": "HON_US_EQ"
+ },
+ {
+  "id": "UNP",
+  "local": "UNP",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Union Pacific",
+  "t212Ticker": "UNP_US_EQ"
+ },
+ {
+  "id": "BA",
+  "local": "BA",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Boeing",
+  "t212Ticker": "BA_US_EQ"
+ },
+ {
+  "id": "DE",
+  "local": "DE",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Deere & Co",
+  "t212Ticker": "DE_US_EQ"
+ },
+ {
+  "id": "LMT",
+  "local": "LMT",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Lockheed Martin",
+  "t212Ticker": "LMT_US_EQ"
+ },
+ {
+  "id": "UPS",
+  "local": "UPS",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "United Parcel Service",
+  "t212Ticker": "UPS_US_EQ"
+ },
+ {
+  "id": "GD",
+  "local": "GD",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "General Dynamics",
+  "t212Ticker": "GD_US_EQ"
+ },
+ {
+  "id": "ETN",
+  "local": "ETN",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Eaton",
+  "t212Ticker": "ETN_US_EQ"
+ },
+ {
+  "id": "EMR",
+  "local": "EMR",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Emerson Electric",
+  "t212Ticker": "EMR_US_EQ"
+ },
+ {
+  "id": "FDX",
+  "local": "FDX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "FedEx",
+  "t212Ticker": "FDX_US_EQ"
+ },
+ {
+  "id": "WM",
+  "local": "WM",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Waste Management",
+  "t212Ticker": "WM_US_EQ"
+ },
+ {
+  "id": "NOC",
+  "local": "NOC",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Northrop Grumman",
+  "t212Ticker": "NOC_US_EQ"
+ },
+ {
+  "id": "XOM",
+  "local": "XOM",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "ExxonMobil",
+  "t212Ticker": "XOM_US_EQ"
+ },
+ {
+  "id": "CVX",
+  "local": "CVX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "Chevron",
+  "t212Ticker": "CVX_US_EQ"
+ },
+ {
+  "id": "COP",
+  "local": "COP",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "ConocoPhillips",
+  "t212Ticker": "COP_US_EQ"
+ },
+ {
+  "id": "EOG",
+  "local": "EOG",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "EOG Resources",
+  "t212Ticker": "EOG_US_EQ"
+ },
+ {
+  "id": "SLB",
+  "local": "SLB",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "SLB",
+  "t212Ticker": "SLB_US_EQ"
+ },
+ {
+  "id": "PSX",
+  "local": "PSX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "Phillips 66",
+  "t212Ticker": "PSX_US_EQ"
+ },
+ {
+  "id": "LIN",
+  "local": "LIN",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Linde",
+  "t212Ticker": "LIN_US_EQ"
+ },
+ {
+  "id": "SHW",
+  "local": "SHW",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Sherwin-Williams",
+  "t212Ticker": "SHW_US_EQ"
+ },
+ {
+  "id": "APD",
+  "local": "APD",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Air Products and Chemicals",
+  "t212Ticker": "APD_US_EQ"
+ },
+ {
+  "id": "FCX",
+  "local": "FCX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Freeport-McMoRan",
+  "t212Ticker": "FCX_US_EQ"
+ },
+ {
+  "id": "NEM",
+  "local": "NEM",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Newmont",
+  "t212Ticker": "NEM_US_EQ"
+ },
+ {
+  "id": "ECL",
+  "local": "ECL",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Ecolab",
+  "t212Ticker": "ECL_US_EQ"
+ },
+ {
+  "id": "NEE",
+  "local": "NEE",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "NextEra Energy",
+  "t212Ticker": "NEE_US_EQ"
+ },
+ {
+  "id": "SO",
+  "local": "SO",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Southern",
+  "t212Ticker": "SO_US_EQ"
+ },
+ {
+  "id": "DUK",
+  "local": "DUK",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Duke Energy",
+  "t212Ticker": "DUK_US_EQ"
+ },
+ {
+  "id": "CEG",
+  "local": "CEG",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Constellation Energy",
+  "t212Ticker": "CEG_US_EQ"
+ },
+ {
+  "id": "AEP",
+  "local": "AEP",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "American Electric Power",
+  "t212Ticker": "AEP_US_EQ"
+ },
+ {
+  "id": "PLD",
+  "local": "PLD",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Real Estate",
+  "name": "Prologis",
+  "t212Ticker": "PLD_US_EQ"
+ },
+ {
+  "id": "AMT",
+  "local": "AMT",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Real Estate",
+  "name": "American Tower",
+  "t212Ticker": "AMT_US_EQ"
+ },
+ {
+  "id": "EQIX",
+  "local": "EQIX",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Real Estate",
+  "name": "Equinix",
+  "t212Ticker": "EQIX_US_EQ"
+ },
+ {
+  "id": "O",
+  "local": "O",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Real Estate",
+  "name": "Realty Income",
+  "t212Ticker": "O_US_EQ"
+ },
+ {
+  "id": "SPG",
+  "local": "SPG",
+  "market": "US",
+  "kind": "stock",
+  "sector": "Real Estate",
+  "name": "Simon Property",
+  "t212Ticker": "SPG_US_EQ"
+ },
+ {
+  "id": "AZN.L",
+  "local": "AZN",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "AstraZeneca",
+  "t212Ticker": "AZNl_EQ"
+ },
+ {
+  "id": "GSK.L",
+  "local": "GSK",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "GSK",
+  "t212Ticker": "GSKl_EQ"
+ },
+ {
+  "id": "HLN.L",
+  "local": "HLN",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Haleon",
+  "t212Ticker": "HLNl_EQ"
+ },
+ {
+  "id": "SN.L",
+  "local": "SN.",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Smith & Nephew",
+  "t212Ticker": "SNl_EQ"
+ },
+ {
+  "id": "SHEL.L",
+  "local": "SHEL",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "Shell",
+  "t212Ticker": "SHELl_EQ"
+ },
+ {
+  "id": "BP.L",
+  "local": "BP.",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "BP",
+  "t212Ticker": "BPl_EQ"
+ },
+ {
+  "id": "HSBA.L",
+  "local": "HSBA",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "HSBC",
+  "t212Ticker": "HSBAl_EQ"
+ },
+ {
+  "id": "LLOY.L",
+  "local": "LLOY",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Lloyds Banking Group",
+  "t212Ticker": "LLOYl_EQ"
+ },
+ {
+  "id": "BARC.L",
+  "local": "BARC",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Barclays",
+  "t212Ticker": "BARCl_EQ"
+ },
+ {
+  "id": "NWG.L",
+  "local": "NWG",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "NatWest",
+  "t212Ticker": "RBSl_EQ"
+ },
+ {
+  "id": "STAN.L",
+  "local": "STAN",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Standard Chartered",
+  "t212Ticker": "STANl_EQ"
+ },
+ {
+  "id": "PRU.L",
+  "local": "PRU",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Prudential",
+  "t212Ticker": "PRUl_EQ"
+ },
+ {
+  "id": "LGEN.L",
+  "local": "LGEN",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Legal & General",
+  "t212Ticker": "LGENl_EQ"
+ },
+ {
+  "id": "AV.L",
+  "local": "AV.",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Aviva",
+  "t212Ticker": "AVl_EQ"
+ },
+ {
+  "id": "LSEG.L",
+  "local": "LSEG",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "London Stock Exchange Group",
+  "t212Ticker": "LSEl_EQ"
+ },
+ {
+  "id": "III.L",
+  "local": "III",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "3i Group",
+  "t212Ticker": "IIIl_EQ"
+ },
+ {
+  "id": "ADM.L",
+  "local": "ADM",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Admiral Group",
+  "t212Ticker": "ADMl_EQ"
+ },
+ {
+  "id": "ULVR.L",
+  "local": "ULVR",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Unilever",
+  "t212Ticker": "ULVRl_EQ"
+ },
+ {
+  "id": "DGE.L",
+  "local": "DGE",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Diageo",
+  "t212Ticker": "DGEl_EQ"
+ },
+ {
+  "id": "BATS.L",
+  "local": "BATS",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "British American Tobacco",
+  "t212Ticker": "BATSl_EQ"
+ },
+ {
+  "id": "IMB.L",
+  "local": "IMB",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Imperial Brands",
+  "t212Ticker": "IMBl_EQ"
+ },
+ {
+  "id": "RKT.L",
+  "local": "RKT",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Reckitt Benckiser",
+  "t212Ticker": "RBl_EQ"
+ },
+ {
+  "id": "TSCO.L",
+  "local": "TSCO",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Tesco",
+  "t212Ticker": "TSCOl_EQ"
+ },
+ {
+  "id": "SBRY.L",
+  "local": "SBRY",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "J Sainsbury",
+  "t212Ticker": "SBRYl_EQ"
+ },
+ {
+  "id": "ABF.L",
+  "local": "ABF",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Associated British Foods",
+  "t212Ticker": "ABFl_EQ"
+ },
+ {
+  "id": "RIO.L",
+  "local": "RIO",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Rio Tinto",
+  "t212Ticker": "RIOl_EQ"
+ },
+ {
+  "id": "GLEN.L",
+  "local": "GLEN",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Glencore",
+  "t212Ticker": "GLENl_EQ"
+ },
+ {
+  "id": "AAL.L",
+  "local": "AAL",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Anglo American",
+  "t212Ticker": "AALl_EQ"
+ },
+ {
+  "id": "ANTO.L",
+  "local": "ANTO",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Antofagasta",
+  "t212Ticker": "ANTOl_EQ"
+ },
+ {
+  "id": "CRDA.L",
+  "local": "CRDA",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Croda International",
+  "t212Ticker": "CRDAl_EQ"
+ },
+ {
+  "id": "MNDI.L",
+  "local": "MNDI",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Mondi",
+  "t212Ticker": "MNDIl_EQ"
+ },
+ {
+  "id": "REL.L",
+  "local": "REL",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "RELX",
+  "t212Ticker": "RELl_EQ"
+ },
+ {
+  "id": "RR.L",
+  "local": "RR.",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Rolls-Royce",
+  "t212Ticker": "RRl_EQ"
+ },
+ {
+  "id": "BA.L",
+  "local": "BA.",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "BAE Systems",
+  "t212Ticker": "BAl_EQ"
+ },
+ {
+  "id": "EXPN.L",
+  "local": "EXPN",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Experian",
+  "t212Ticker": "EXPNl_EQ"
+ },
+ {
+  "id": "BNZL.L",
+  "local": "BNZL",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Bunzl",
+  "t212Ticker": "BNZLl_EQ"
+ },
+ {
+  "id": "SMIN.L",
+  "local": "SMIN",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Smiths Group",
+  "t212Ticker": "SMINl_EQ"
+ },
+ {
+  "id": "ITRK.L",
+  "local": "ITRK",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Intertek",
+  "t212Ticker": "ITRKl_EQ"
+ },
+ {
+  "id": "IAG.L",
+  "local": "IAG",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "International Consolidated Airlines",
+  "t212Ticker": "IAGl_EQ"
+ },
+ {
+  "id": "WTB.L",
+  "local": "WTB",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Whitbread",
+  "t212Ticker": "WTBl_EQ"
+ },
+ {
+  "id": "NXT.L",
+  "local": "NXT",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Next",
+  "t212Ticker": "NXTl_EQ"
+ },
+ {
+  "id": "ENT.L",
+  "local": "ENT",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Entain",
+  "t212Ticker": "GVCl_EQ"
+ },
+ {
+  "id": "KGF.L",
+  "local": "KGF",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Kingfisher",
+  "t212Ticker": "KGFl_EQ"
+ },
+ {
+  "id": "JD.L",
+  "local": "JD.",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "JD Sports Fashion",
+  "t212Ticker": "JDl_EQ"
+ },
+ {
+  "id": "PSON.L",
+  "local": "PSON",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Pearson",
+  "t212Ticker": "PSONl_EQ"
+ },
+ {
+  "id": "VOD.L",
+  "local": "VOD",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Vodafone",
+  "t212Ticker": "VODl_EQ"
+ },
+ {
+  "id": "BT-A.L",
+  "local": "BT.A",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "BT Group",
+  "t212Ticker": "BTl_EQ"
+ },
+ {
+  "id": "WPP.L",
+  "local": "WPP",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "WPP",
+  "t212Ticker": "WPPl_EQ"
+ },
+ {
+  "id": "AUTO.L",
+  "local": "AUTO",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Autotrader Group",
+  "t212Ticker": "AUTOl_EQ"
+ },
+ {
+  "id": "RMV.L",
+  "local": "RMV",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Rightmove",
+  "t212Ticker": "RMVl_EQ"
+ },
+ {
+  "id": "NG.L",
+  "local": "NG.",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "National Grid",
+  "t212Ticker": "NGl_EQ"
+ },
+ {
+  "id": "SSE.L",
+  "local": "SSE",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "SSE",
+  "t212Ticker": "SSEl_EQ"
+ },
+ {
+  "id": "UU.L",
+  "local": "UU.",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "United Utilities",
+  "t212Ticker": "UUl_EQ"
+ },
+ {
+  "id": "SVT.L",
+  "local": "SVT",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Severn Trent",
+  "t212Ticker": "SVTl_EQ"
+ },
+ {
+  "id": "SGE.L",
+  "local": "SGE",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "The Sage Group",
+  "t212Ticker": "SGEl_EQ"
+ },
+ {
+  "id": "HLMA.L",
+  "local": "HLMA",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Halma",
+  "t212Ticker": "HLMAl_EQ"
+ },
+ {
+  "id": "LAND.L",
+  "local": "LAND",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Real Estate",
+  "name": "Land Securities",
+  "t212Ticker": "LANDl_EQ"
+ },
+ {
+  "id": "SGRO.L",
+  "local": "SGRO",
+  "market": "UK",
+  "kind": "stock",
+  "sector": "Real Estate",
+  "name": "Segro",
+  "t212Ticker": "SGROl_EQ"
+ },
+ {
+  "id": "SAP.DE",
+  "local": "SAP",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "SAP",
+  "t212Ticker": "SAPd_EQ"
+ },
+ {
+  "id": "IFX.DE",
+  "local": "IFX",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Infineon Technologies",
+  "t212Ticker": "IFXd_EQ"
+ },
+ {
+  "id": "SIE.DE",
+  "local": "SIE",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Siemens",
+  "t212Ticker": "SIEd_EQ"
+ },
+ {
+  "id": "AIR.DE",
+  "local": "AIR",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Airbus",
+  "t212Ticker": "AIRd_EQ"
+ },
+ {
+  "id": "DHL.DE",
+  "local": "DHL",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "DHL",
+  "t212Ticker": "DPWd_EQ"
+ },
+ {
+  "id": "MTX.DE",
+  "local": "MTX",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "MTU Aero Engines",
+  "t212Ticker": "MTXd_EQ"
+ },
+ {
+  "id": "RHM.DE",
+  "local": "RHM",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Rheinmetall",
+  "t212Ticker": "RHMd_EQ"
+ },
+ {
+  "id": "DTG.DE",
+  "local": "DTG",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Daimler Truck",
+  "t212Ticker": "DTGd_EQ"
+ },
+ {
+  "id": "HNR1.DE",
+  "local": "HNR1",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Hannover Rueck",
+  "t212Ticker": "HNR1d_EQ"
+ },
+ {
+  "id": "ALV.DE",
+  "local": "ALV",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Allianz",
+  "t212Ticker": "ALVd_EQ"
+ },
+ {
+  "id": "MUV2.DE",
+  "local": "MUV2",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Muenchener Rueckversicherungs-Gesellschaft",
+  "t212Ticker": "MUV2d_EQ"
+ },
+ {
+  "id": "DBK.DE",
+  "local": "DBK",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Deutsche Bank",
+  "t212Ticker": "DBKd_EQ"
+ },
+ {
+  "id": "DB1.DE",
+  "local": "DB1",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Deutsche Boerse",
+  "t212Ticker": "DB1d_EQ"
+ },
+ {
+  "id": "CBK.DE",
+  "local": "CBK",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Commerzbank",
+  "t212Ticker": "CBKd_EQ"
+ },
+ {
+  "id": "DTE.DE",
+  "local": "DTE",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Deutsche Telekom",
+  "t212Ticker": "DTEd_EQ"
+ },
+ {
+  "id": "MBG.DE",
+  "local": "MBG",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Mercedes-Benz",
+  "t212Ticker": "DAId_EQ"
+ },
+ {
+  "id": "BMW.DE",
+  "local": "BMW",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Bayerische Motoren Werke",
+  "t212Ticker": "BMWd_EQ"
+ },
+ {
+  "id": "VOW3.DE",
+  "local": "VOW3",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Volkswagen (Preferred)",
+  "t212Ticker": "VOW3d_EQ"
+ },
+ {
+  "id": "P911.DE",
+  "local": "P911",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Porsche",
+  "t212Ticker": "P911d_EQ"
+ },
+ {
+  "id": "ADS.DE",
+  "local": "ADS",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Adidas",
+  "t212Ticker": "ADSd_EQ"
+ },
+ {
+  "id": "ZAL.DE",
+  "local": "ZAL",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Zalando",
+  "t212Ticker": "ZALd_EQ"
+ },
+ {
+  "id": "CON.DE",
+  "local": "CON",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Continental",
+  "t212Ticker": "CONd_EQ"
+ },
+ {
+  "id": "BAS.DE",
+  "local": "BAS",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "BASF",
+  "t212Ticker": "BASd_EQ"
+ },
+ {
+  "id": "HEI.DE",
+  "local": "HEI",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Heidelberg Materials",
+  "t212Ticker": "HEId_EQ"
+ },
+ {
+  "id": "SY1.DE",
+  "local": "SY1",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Symrise",
+  "t212Ticker": "SY1d_EQ"
+ },
+ {
+  "id": "BAYN.DE",
+  "local": "BAYN",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Bayer",
+  "t212Ticker": "BAYNd_EQ"
+ },
+ {
+  "id": "MRK.DE",
+  "local": "MRK",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Merck",
+  "t212Ticker": "MRKd_EQ"
+ },
+ {
+  "id": "FRE.DE",
+  "local": "FRE",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Fresenius",
+  "t212Ticker": "FREd_EQ"
+ },
+ {
+  "id": "SHL.DE",
+  "local": "SHL",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Siemens Healthineers",
+  "t212Ticker": "SHLd_EQ"
+ },
+ {
+  "id": "SRT3.DE",
+  "local": "SRT3",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Sartorius (Preferred)",
+  "t212Ticker": "SRT3d_EQ"
+ },
+ {
+  "id": "QIA.DE",
+  "local": "QIA",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "QIAGEN",
+  "t212Ticker": "QIAd_EQ"
+ },
+ {
+  "id": "HEN3.DE",
+  "local": "HEN3",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Henkel (Preferred)",
+  "t212Ticker": "HEN3d_EQ"
+ },
+ {
+  "id": "BEI.DE",
+  "local": "BEI",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Beiersdorf",
+  "t212Ticker": "BEId_EQ"
+ },
+ {
+  "id": "RWE.DE",
+  "local": "RWE",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "RWE",
+  "t212Ticker": "RWEd_EQ"
+ },
+ {
+  "id": "EOAN.DE",
+  "local": "EOAN",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "E.ON",
+  "t212Ticker": "EOANd_EQ"
+ },
+ {
+  "id": "ENR.DE",
+  "local": "ENR",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Siemens Energy",
+  "t212Ticker": "ENRd_EQ"
+ },
+ {
+  "id": "VNA.DE",
+  "local": "VNA",
+  "market": "DE",
+  "kind": "stock",
+  "sector": "Real Estate",
+  "name": "Vonovia",
+  "t212Ticker": "VNAd_EQ"
+ },
+ {
+  "id": "MC.PA",
+  "local": "MC",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "LVMH Moet Hennessy Louis Vuitton",
+  "t212Ticker": "MCp_EQ"
+ },
+ {
+  "id": "RMS.PA",
+  "local": "RMS",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Hermes International",
+  "t212Ticker": "RMSp_EQ"
+ },
+ {
+  "id": "KER.PA",
+  "local": "KER",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Kering",
+  "t212Ticker": "KERp_EQ"
+ },
+ {
+  "id": "EL.PA",
+  "local": "EL",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "EssilorLuxottica",
+  "t212Ticker": "ELp_EQ"
+ },
+ {
+  "id": "ML.PA",
+  "local": "ML",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Cie Generale des Etablissements Michelin",
+  "t212Ticker": "MLp_EQ"
+ },
+ {
+  "id": "AC.PA",
+  "local": "AC",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Accor",
+  "t212Ticker": "ACp_EQ"
+ },
+ {
+  "id": "RNO.PA",
+  "local": "RNO",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Renault",
+  "t212Ticker": "RNOp_EQ"
+ },
+ {
+  "id": "OR.PA",
+  "local": "OR",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "L'Oreal",
+  "t212Ticker": "ORp_EQ"
+ },
+ {
+  "id": "BN.PA",
+  "local": "BN",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Danone",
+  "t212Ticker": "BNp_EQ"
+ },
+ {
+  "id": "RI.PA",
+  "local": "RI",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Pernod Ricard",
+  "t212Ticker": "RIp_EQ"
+ },
+ {
+  "id": "CA.PA",
+  "local": "CA",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Carrefour",
+  "t212Ticker": "CAp_EQ"
+ },
+ {
+  "id": "TTE.PA",
+  "local": "TTE",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "TotalEnergies",
+  "t212Ticker": "FPp_EQ"
+ },
+ {
+  "id": "SAN.PA",
+  "local": "SAN",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Sanofi",
+  "t212Ticker": "SANp_EQ"
+ },
+ {
+  "id": "ERF.PA",
+  "local": "ERF",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Eurofins Scientific",
+  "t212Ticker": "ERFp_EQ"
+ },
+ {
+  "id": "AIR.PA",
+  "local": "AIR",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Airbus",
+  "t212Ticker": "AIRp_EQ"
+ },
+ {
+  "id": "SU.PA",
+  "local": "SU",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Schneider Electric",
+  "t212Ticker": "SUp_EQ"
+ },
+ {
+  "id": "SAF.PA",
+  "local": "SAF",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Safran",
+  "t212Ticker": "SAFp_EQ"
+ },
+ {
+  "id": "DG.PA",
+  "local": "DG",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Vinci",
+  "t212Ticker": "DGp_EQ"
+ },
+ {
+  "id": "SGO.PA",
+  "local": "SGO",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Cie de Saint-Gobain",
+  "t212Ticker": "SGOp_EQ"
+ },
+ {
+  "id": "LR.PA",
+  "local": "LR",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Legrand",
+  "t212Ticker": "LRp_EQ"
+ },
+ {
+  "id": "HO.PA",
+  "local": "HO",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Thales",
+  "t212Ticker": "HOp_EQ"
+ },
+ {
+  "id": "AM.PA",
+  "local": "AM",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Dassault Aviation",
+  "t212Ticker": "AMp_EQ"
+ },
+ {
+  "id": "BVI.PA",
+  "local": "BVI",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Bureau Veritas",
+  "t212Ticker": "BVIp_EQ"
+ },
+ {
+  "id": "AI.PA",
+  "local": "AI",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Air Liquide",
+  "t212Ticker": "AIp_EQ"
+ },
+ {
+  "id": "BNP.PA",
+  "local": "BNP",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "BNP Paribas",
+  "t212Ticker": "BNPp_EQ"
+ },
+ {
+  "id": "CS.PA",
+  "local": "CS",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "AXA",
+  "t212Ticker": "CSp_EQ"
+ },
+ {
+  "id": "GLE.PA",
+  "local": "GLE",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Societe Generale",
+  "t212Ticker": "GLEp_EQ"
+ },
+ {
+  "id": "ACA.PA",
+  "local": "ACA",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Credit Agricole",
+  "t212Ticker": "ACAp_EQ"
+ },
+ {
+  "id": "ENGI.PA",
+  "local": "ENGI",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Engie",
+  "t212Ticker": "ENGIp_EQ"
+ },
+ {
+  "id": "VIE.PA",
+  "local": "VIE",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Veolia Environnement",
+  "t212Ticker": "VIEp_EQ"
+ },
+ {
+  "id": "ORA.PA",
+  "local": "ORA",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Orange",
+  "t212Ticker": "ORAp_EQ"
+ },
+ {
+  "id": "PUB.PA",
+  "local": "PUB",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Publicis Groupe",
+  "t212Ticker": "PUBp_EQ"
+ },
+ {
+  "id": "VIV.PA",
+  "local": "VIV",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Vivendi",
+  "t212Ticker": "VIVp_EQ"
+ },
+ {
+  "id": "CAP.PA",
+  "local": "CAP",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Capgemini",
+  "t212Ticker": "CAPp_EQ"
+ },
+ {
+  "id": "DSY.PA",
+  "local": "DSY",
+  "market": "FR",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Dassault Systemes",
+  "t212Ticker": "DSYp_EQ"
+ },
+ {
+  "id": "ASML.AS",
+  "local": "ASML",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "ASML",
+  "t212Ticker": "ASMLa_EQ"
+ },
+ {
+  "id": "ASM.AS",
+  "local": "ASM",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "ASM International",
+  "t212Ticker": "ASMa_EQ"
+ },
+ {
+  "id": "BESI.AS",
+  "local": "BESI",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "BE Semiconductor Industries",
+  "t212Ticker": "BESIa_EQ"
+ },
+ {
+  "id": "ADYEN.AS",
+  "local": "ADYEN",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Adyen",
+  "t212Ticker": "ADYENa_EQ"
+ },
+ {
+  "id": "INGA.AS",
+  "local": "INGA",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "ING Groep",
+  "t212Ticker": "INGAa_EQ"
+ },
+ {
+  "id": "ABN.AS",
+  "local": "ABN",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "ABN AMRO Bank",
+  "t212Ticker": "ABNa_EQ"
+ },
+ {
+  "id": "NN.AS",
+  "local": "NN",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "NN Group",
+  "t212Ticker": "NNa_EQ"
+ },
+ {
+  "id": "EXO.AS",
+  "local": "EXO",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "EXOR",
+  "t212Ticker": "EXOa_EQ"
+ },
+ {
+  "id": "PRX.AS",
+  "local": "PRX",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Prosus",
+  "t212Ticker": "PRXa_EQ"
+ },
+ {
+  "id": "UMG.AS",
+  "local": "UMG",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Universal Music",
+  "t212Ticker": "UMG1a_EQ"
+ },
+ {
+  "id": "KPN.AS",
+  "local": "KPN",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "KPN",
+  "t212Ticker": "KPNa_EQ"
+ },
+ {
+  "id": "WKL.AS",
+  "local": "WKL",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Wolters Kluwer",
+  "t212Ticker": "WKLa_EQ"
+ },
+ {
+  "id": "RAND.AS",
+  "local": "RAND",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Randstad",
+  "t212Ticker": "RANDa_EQ"
+ },
+ {
+  "id": "IMCD.AS",
+  "local": "IMCD",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "IMCD",
+  "t212Ticker": "IMCDa_EQ"
+ },
+ {
+  "id": "AKZA.AS",
+  "local": "AKZA",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Akzo Nobel",
+  "t212Ticker": "AKZAa_EQ"
+ },
+ {
+  "id": "MT.AS",
+  "local": "MT",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "ArcelorMittal",
+  "t212Ticker": "MTa_EQ"
+ },
+ {
+  "id": "HEIA.AS",
+  "local": "HEIA",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Heineken",
+  "t212Ticker": "HEIAa_EQ"
+ },
+ {
+  "id": "AD.AS",
+  "local": "AD",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Ahold Delhaize",
+  "t212Ticker": "ADa_EQ"
+ },
+ {
+  "id": "PHIA.AS",
+  "local": "PHIA",
+  "market": "NL",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Philips",
+  "t212Ticker": "PHIAa_EQ"
+ },
+ {
+  "id": "ITX.MC",
+  "local": "ITX",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Industria de Diseno Textil",
+  "t212Ticker": "ITXe_EQ"
+ },
+ {
+  "id": "SAN.MC",
+  "local": "SAN",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Banco Santander",
+  "t212Ticker": "SANe_EQ"
+ },
+ {
+  "id": "BBVA.MC",
+  "local": "BBVA",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Banco Bilbao Vizcaya Argentaria",
+  "t212Ticker": "BBVAe_EQ"
+ },
+ {
+  "id": "CABK.MC",
+  "local": "CABK",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "CaixaBank",
+  "t212Ticker": "CABKe_EQ"
+ },
+ {
+  "id": "IBE.MC",
+  "local": "IBE",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Iberdrola",
+  "t212Ticker": "IBEe_EQ"
+ },
+ {
+  "id": "ELE.MC",
+  "local": "ELE",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Endesa",
+  "t212Ticker": "ELEe_EQ"
+ },
+ {
+  "id": "NTGY.MC",
+  "local": "NTGY",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Naturgy Energy",
+  "t212Ticker": "NTGYe_EQ"
+ },
+ {
+  "id": "TEF.MC",
+  "local": "TEF",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Telefonica",
+  "t212Ticker": "TEFe_EQ"
+ },
+ {
+  "id": "CLNX.MC",
+  "local": "CLNX",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Cellnex Telecom",
+  "t212Ticker": "CLNXe_EQ"
+ },
+ {
+  "id": "AMS.MC",
+  "local": "AMS",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Amadeus IT",
+  "t212Ticker": "AMSe_EQ"
+ },
+ {
+  "id": "REP.MC",
+  "local": "REP",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "Repsol",
+  "t212Ticker": "REPe_EQ"
+ },
+ {
+  "id": "FER.MC",
+  "local": "FER",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Ferrovial",
+  "t212Ticker": "FERe_EQ"
+ },
+ {
+  "id": "AENA.MC",
+  "local": "AENA",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Aena SME",
+  "t212Ticker": "AENAe_EQ"
+ },
+ {
+  "id": "ACS.MC",
+  "local": "ACS",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "ACS Actividades de Construccion y Servicios",
+  "t212Ticker": "ACSe_EQ"
+ },
+ {
+  "id": "GRF.MC",
+  "local": "GRF",
+  "market": "ES",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Grifols",
+  "t212Ticker": "GRFe_EQ"
+ },
+ {
+  "id": "NESN.SW",
+  "local": "NESN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Nestlé",
+  "t212Ticker": "NESNs_EQ"
+ },
+ {
+  "id": "NOVN.SW",
+  "local": "NOVN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Novartis",
+  "t212Ticker": "NOVNs_EQ"
+ },
+ {
+  "id": "LONN.SW",
+  "local": "LONN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Lonza",
+  "t212Ticker": "LONNs_EQ"
+ },
+ {
+  "id": "ALC.SW",
+  "local": "ALC",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Alcon",
+  "t212Ticker": "ALCCs_EQ"
+ },
+ {
+  "id": "SOON.SW",
+  "local": "SOON",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Sonova",
+  "t212Ticker": "SOONs_EQ"
+ },
+ {
+  "id": "UBSG.SW",
+  "local": "UBSG",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "UBS Group",
+  "t212Ticker": "UBSGs_EQ"
+ },
+ {
+  "id": "ZURN.SW",
+  "local": "ZURN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Zurich Insurance",
+  "t212Ticker": "ZURNs_EQ"
+ },
+ {
+  "id": "SREN.SW",
+  "local": "SREN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Swiss Re",
+  "t212Ticker": "SRENHs_EQ"
+ },
+ {
+  "id": "PGHN.SW",
+  "local": "PGHN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Partners Group",
+  "t212Ticker": "PGHNs_EQ"
+ },
+ {
+  "id": "SLHN.SW",
+  "local": "SLHN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Swiss Life",
+  "t212Ticker": "SLHNs_EQ"
+ },
+ {
+  "id": "CFR.SW",
+  "local": "CFR",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Richemont",
+  "t212Ticker": "CFRs_EQ"
+ },
+ {
+  "id": "UHR.SW",
+  "local": "UHR",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Swatch",
+  "t212Ticker": "UHRs_EQ"
+ },
+ {
+  "id": "GEBN.SW",
+  "local": "GEBN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Geberit",
+  "t212Ticker": "GEBNs_EQ"
+ },
+ {
+  "id": "KNIN.SW",
+  "local": "KNIN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Kuehne + Nagel International",
+  "t212Ticker": "KNINs_EQ"
+ },
+ {
+  "id": "SIKA.SW",
+  "local": "SIKA",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Sika",
+  "t212Ticker": "SIKAs_EQ"
+ },
+ {
+  "id": "GIVN.SW",
+  "local": "GIVN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Givaudan",
+  "t212Ticker": "GIVNs_EQ"
+ },
+ {
+  "id": "HOLN.SW",
+  "local": "HOLN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Holcim",
+  "t212Ticker": "LHNs_EQ"
+ },
+ {
+  "id": "LOGN.SW",
+  "local": "LOGN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Logitech International",
+  "t212Ticker": "LOGNs_EQ"
+ },
+ {
+  "id": "SCMN.SW",
+  "local": "SCMN",
+  "market": "CH",
+  "kind": "stock",
+  "sector": "Communication Services",
+  "name": "Swisscom",
+  "t212Ticker": "SCMNs_EQ"
+ },
+ {
+  "id": "RY.TO",
+  "local": "RY",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Royal Bank of Canada",
+  "t212Ticker": "RY_CA_EQ"
+ },
+ {
+  "id": "TD.TO",
+  "local": "TD",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Toronto-Dominion Bank",
+  "t212Ticker": "TD_CA_EQ"
+ },
+ {
+  "id": "BMO.TO",
+  "local": "BMO",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Bank of Montreal",
+  "t212Ticker": "BMO_CA_EQ"
+ },
+ {
+  "id": "BNS.TO",
+  "local": "BNS",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Bank of Nova Scotia",
+  "t212Ticker": "BNS_CA_EQ"
+ },
+ {
+  "id": "CM.TO",
+  "local": "CM",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Canadian Imperial Bank of Commerce",
+  "t212Ticker": "CM_CA_EQ"
+ },
+ {
+  "id": "MFC.TO",
+  "local": "MFC",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Manulife Financial",
+  "t212Ticker": "MFC_CA_EQ"
+ },
+ {
+  "id": "SLF.TO",
+  "local": "SLF",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Sun Life Financial",
+  "t212Ticker": "SLF_CA_EQ"
+ },
+ {
+  "id": "BN.TO",
+  "local": "BN",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Brookfield",
+  "t212Ticker": "BN_CA_EQ"
+ },
+ {
+  "id": "IFC.TO",
+  "local": "IFC",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Intact Financial",
+  "t212Ticker": "IFC_CA_EQ"
+ },
+ {
+  "id": "SHOP.TO",
+  "local": "SHOP",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Shopify",
+  "t212Ticker": "SHOP_CA_EQ"
+ },
+ {
+  "id": "CSU.TO",
+  "local": "CSU",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "Constellation Software",
+  "t212Ticker": "CSU_CA_EQ"
+ },
+ {
+  "id": "GIB-A.TO",
+  "local": "GIB.A",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Technology",
+  "name": "CGI",
+  "t212Ticker": "GIBA_CA_EQ"
+ },
+ {
+  "id": "ENB.TO",
+  "local": "ENB",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "Enbridge",
+  "t212Ticker": "ENB_CA_EQ"
+ },
+ {
+  "id": "CNQ.TO",
+  "local": "CNQ",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "Canadian Natural Resources",
+  "t212Ticker": "CNQ_CA_EQ"
+ },
+ {
+  "id": "SU.TO",
+  "local": "SU",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "Suncor Energy",
+  "t212Ticker": "SU_CA_EQ"
+ },
+ {
+  "id": "TRP.TO",
+  "local": "TRP",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "TC Energy",
+  "t212Ticker": "TRP_CA_EQ"
+ },
+ {
+  "id": "CVE.TO",
+  "local": "CVE",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "Cenovus Energy",
+  "t212Ticker": "CVE_CA_EQ"
+ },
+ {
+  "id": "CNR.TO",
+  "local": "CNR",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Canadian National Railway",
+  "t212Ticker": "CNR_CA_EQ"
+ },
+ {
+  "id": "CP.TO",
+  "local": "CP",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Canadian Pacific Kansas City",
+  "t212Ticker": "CP_CA_EQ"
+ },
+ {
+  "id": "WCN.TO",
+  "local": "WCN",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Waste Connections",
+  "t212Ticker": "WCN_CA_EQ"
+ },
+ {
+  "id": "TRI.TO",
+  "local": "TRI",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Industrials",
+  "name": "Thomson Reuters",
+  "t212Ticker": "TRI_CA_EQ"
+ },
+ {
+  "id": "ATD.TO",
+  "local": "ATD",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Alimentation Couche-Tard",
+  "t212Ticker": "ATD_CA_EQ"
+ },
+ {
+  "id": "L.TO",
+  "local": "L",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Loblaw Cos",
+  "t212Ticker": "L_CA_EQ"
+ },
+ {
+  "id": "QSR.TO",
+  "local": "QSR",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Consumer Discretionary",
+  "name": "Restaurant Brands International",
+  "t212Ticker": "QSR_CA_EQ"
+ },
+ {
+  "id": "NTR.TO",
+  "local": "NTR",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Nutrien",
+  "t212Ticker": "NTR_CA_EQ"
+ },
+ {
+  "id": "ABX.TO",
+  "local": "ABX",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Barrick Mining",
+  "t212Ticker": "ABX_CA_EQ"
+ },
+ {
+  "id": "AEM.TO",
+  "local": "AEM",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Agnico Eagle Mines",
+  "t212Ticker": "AEM_CA_EQ"
+ },
+ {
+  "id": "WPM.TO",
+  "local": "WPM",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Wheaton Precious Metals",
+  "t212Ticker": "WPM_CA_EQ"
+ },
+ {
+  "id": "FTS.TO",
+  "local": "FTS",
+  "market": "CA",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Fortis",
+  "t212Ticker": "FTS_CA_EQ"
+ },
+ {
+  "id": "ABI.BR",
+  "local": "ABI",
+  "market": "BE",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "AB InBev",
+  "t212Ticker": "ABI_BE_EQ"
+ },
+ {
+  "id": "KBC.BR",
+  "local": "KBC",
+  "market": "BE",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "KBC Group",
+  "t212Ticker": "KBC_BE_EQ"
+ },
+ {
+  "id": "UCB.BR",
+  "local": "UCB",
+  "market": "BE",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "UCB",
+  "t212Ticker": "UCB_BE_EQ"
+ },
+ {
+  "id": "AGS.BR",
+  "local": "AGS",
+  "market": "BE",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Ageas",
+  "t212Ticker": "AGS_BE_EQ"
+ },
+ {
+  "id": "SOLB.BR",
+  "local": "SOLB",
+  "market": "BE",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "Solvay",
+  "t212Ticker": "SOLB_BE_EQ"
+ },
+ {
+  "id": "ARGX.BR",
+  "local": "ARGX",
+  "market": "BE",
+  "kind": "stock",
+  "sector": "Health Care",
+  "name": "Argenx",
+  "t212Ticker": "ARGX_BE_EQ"
+ },
+ {
+  "id": "EBS.VI",
+  "local": "EBS",
+  "market": "AT",
+  "kind": "stock",
+  "sector": "Financials",
+  "name": "Erste Group Bank",
+  "t212Ticker": "EBS_AT_EQ"
+ },
+ {
+  "id": "OMV.VI",
+  "local": "OMV",
+  "market": "AT",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "OMV",
+  "t212Ticker": "OMV_AT_EQ"
+ },
+ {
+  "id": "VER.VI",
+  "local": "VER",
+  "market": "AT",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "Verbund",
+  "t212Ticker": "VER_AT_EQ"
+ },
+ {
+  "id": "VOE.VI",
+  "local": "VOE",
+  "market": "AT",
+  "kind": "stock",
+  "sector": "Materials",
+  "name": "voestalpine",
+  "t212Ticker": "VOE_AT_EQ"
+ },
+ {
+  "id": "EDP.LS",
+  "local": "EDP",
+  "market": "PT",
+  "kind": "stock",
+  "sector": "Utilities",
+  "name": "EDP - Energias de Portugal",
+  "t212Ticker": "EDP_PT_EQ"
+ },
+ {
+  "id": "GALP.LS",
+  "local": "GALP",
+  "market": "PT",
+  "kind": "stock",
+  "sector": "Energy",
+  "name": "Galp Energia",
+  "t212Ticker": "GALP_PT_EQ"
+ },
+ {
+  "id": "JMT.LS",
+  "local": "JMT",
+  "market": "PT",
+  "kind": "stock",
+  "sector": "Consumer Staples",
+  "name": "Jeronimo Martins",
+  "t212Ticker": "JMT_PT_EQ"
+ },
+ {
+  "id": "VUAG.L",
+  "local": "VUAG",
+  "market": "UK",
+  "kind": "etf",
+  "sector": "ETF",
+  "name": "S&P 500 (Vanguard, Acc)",
+  "t212Ticker": "VUAGl_EQ"
+ },
+ {
+  "id": "VWRP.L",
+  "local": "VWRP",
+  "market": "UK",
+  "kind": "etf",
+  "sector": "ETF",
+  "name": "FTSE All-World (Vanguard, Acc)",
+  "t212Ticker": "VWRPl_EQ"
+ },
+ {
+  "id": "SWDA.L",
+  "local": "SWDA",
+  "market": "UK",
+  "kind": "etf",
+  "sector": "ETF",
+  "name": "MSCI World (iShares)",
+  "t212Ticker": "SWDAl_EQ"
+ },
+ {
+  "id": "EQQQ.L",
+  "local": "EQQQ",
+  "market": "UK",
+  "kind": "etf",
+  "sector": "ETF",
+  "name": "Nasdaq-100 (Invesco)",
+  "t212Ticker": "EQQQl_EQ"
+ },
+ {
+  "id": "EIMI.L",
+  "local": "EIMI",
+  "market": "UK",
+  "kind": "etf",
+  "sector": "ETF",
+  "name": "MSCI Emerging Markets IMI (iShares)",
+  "t212Ticker": "EIMIl_EQ"
+ },
+ {
+  "id": "VHYL.L",
+  "local": "VHYL",
+  "market": "UK",
+  "kind": "etf",
+  "sector": "ETF",
+  "name": "FTSE All-World High Dividend (Vanguard)",
+  "t212Ticker": "VHYLl_EQ"
+ }
+]

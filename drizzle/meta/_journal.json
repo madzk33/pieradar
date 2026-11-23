@@ -15,6 +15,13 @@
       "when": 1792133871794,
       "tag": "0001_sources_and_origin",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795446985990,
+      "tag": "0002_research_engine",
+      "breakpoints": true
     }
   ]
 }

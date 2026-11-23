@@ -1,0 +1,169 @@
+/**
+ * Research data cache in Postgres: incremental daily prices and fundamentals,
+ * with per-symbol fetch records for freshness checks.
+ */
+import { and, eq, inArray, max, sql } from "drizzle-orm";
+import { getDb, schema } from "../../db/client";
+import { mapLimit } from "../../market";
+import { yahooDaily, yahooFundamentals } from "./yahoo";
+
+const { researchPrices, researchFundamentals, researchFetches } = schema;
+
+const HOUR = 3_600_000;
+const PRICE_YEARS = 5;
+
+async function fetchRecords(symbols: string[], kind: "prices" | "fundamentals") {
+  const db = await getDb();
+  const rows = symbols.length
+    ? await db.select().from(researchFetches).where(and(eq(researchFetches.kind, kind), inArray(researchFetches.symbol, symbols)))
+    : [];
+  return new Map(rows.map((r) => [r.symbol, r]));
+}
+
+async function recordFetch(symbol: string, kind: "prices" | "fundamentals", status: string, error: string | null, meta?: Record<string, string | number | null>) {
+  const db = await getDb();
+  const values = { symbol, kind, fetchedAt: new Date(), status, error, meta: meta ?? null };
+  await db
+    .insert(researchFetches)
+    .values(values)
+    .onConflictDoUpdate({ target: [researchFetches.symbol, researchFetches.kind], set: { fetchedAt: values.fetchedAt, status, error, ...(meta ? { meta } : {}) } });
+}
+
+export interface SyncStats {
+  checked: number;
+  fetched: number;
+  failed: string[];
+}
+
+/** Bring daily prices up to date for symbols not refreshed within `maxAgeHours`. */
+export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, concurrency = 4): Promise<SyncStats> {
+  const db = await getDb();
+  const records = await fetchRecords(symbols, "prices");
+  const stale = symbols.filter((s) => {
+    const r = records.get(s);
+    return !r || r.status === "error" || Date.now() - r.fetchedAt.getTime() > maxAgeHours * HOUR;
+  });
+  const lastDays = stale.length
+    ? await db
+        .select({ symbol: researchPrices.symbol, last: max(researchPrices.day) })
+        .from(researchPrices)
+        .where(inArray(researchPrices.symbol, stale))
+        .groupBy(researchPrices.symbol)
+    : [];
+  const lastBy = new Map(lastDays.map((l) => [l.symbol, l.last]));
+  const failed: string[] = [];
+  let fetched = 0;
+  await mapLimit(stale, concurrency, async (symbol) => {
+    try {
+      const last = lastBy.get(symbol);
+      const from = last
+        ? Math.floor(new Date(last + "T00:00:00Z").getTime() / 1000) - 7 * 86_400 // overlap a week for late adjustments
+        : Math.floor(Date.now() / 1000) - PRICE_YEARS * 365 * 86_400;
+      const { bars, currency, exchange } = await yahooDaily(symbol, from);
+      for (let i = 0; i < bars.length; i += 1000) {
+        await db
+          .insert(researchPrices)
+          .values(bars.slice(i, i + 1000).map((b) => ({ symbol, day: b.day, close: b.close, volume: b.volume })))
+          .onConflictDoUpdate({
+            target: [researchPrices.symbol, researchPrices.day],
+            set: { close: sql`excluded.close`, volume: sql`excluded.volume` },
+          });
+      }
+      await recordFetch(symbol, "prices", bars.length ? "ok" : "empty", null, { currency, exchange });
+      fetched++;
+    } catch (err) {
+      failed.push(symbol);
+      await recordFetch(symbol, "prices", "error", String((err as Error).message ?? err).slice(0, 200));
+    }
+  });
+  return { checked: symbols.length, fetched, failed };
+}
+
+/** Refresh fundamentals for symbols not refreshed within `maxAgeDays`. */
+export async function syncResearchFundamentals(symbols: string[], maxAgeDays = 3, concurrency = 4): Promise<SyncStats> {
+  const db = await getDb();
+  const records = await fetchRecords(symbols, "fundamentals");
+  const stale = symbols.filter((s) => {
+    const r = records.get(s);
+    return !r || r.status === "error" || Date.now() - r.fetchedAt.getTime() > maxAgeDays * 24 * HOUR;
+  });
+  const failed: string[] = [];
+  let fetched = 0;
+  await mapLimit(stale, concurrency, async (symbol) => {
+    try {
+      const points = await yahooFundamentals(symbol);
+      for (let i = 0; i < points.length; i += 500) {
+        await db
+          .insert(researchFundamentals)
+          .values(points.slice(i, i + 500).map((p) => ({ symbol, metric: p.metric, asOf: p.asOf, value: p.value, currency: p.currency })))
+          .onConflictDoUpdate({
+            target: [researchFundamentals.symbol, researchFundamentals.metric, researchFundamentals.asOf],
+            set: { value: sql`excluded.value`, currency: sql`excluded.currency` },
+          });
+      }
+      await recordFetch(symbol, "fundamentals", points.length ? "ok" : "empty", null);
+      fetched++;
+    } catch (err) {
+      failed.push(symbol);
+      await recordFetch(symbol, "fundamentals", "error", String((err as Error).message ?? err).slice(0, 200));
+    }
+  });
+  return { checked: symbols.length, fetched, failed };
+}
+
+export interface PriceSeries {
+  days: string[];
+  closes: number[];
+  volumes: (number | null)[];
+}
+
+export async function loadPriceSeries(symbols: string[], sinceDay: string): Promise<Map<string, PriceSeries>> {
+  const db = await getDb();
+  const rows = symbols.length
+    ? await db
+        .select()
+        .from(researchPrices)
+        .where(and(inArray(researchPrices.symbol, symbols), sql`${researchPrices.day} >= ${sinceDay}`))
+        .orderBy(researchPrices.symbol, researchPrices.day)
+    : [];
+  const out = new Map<string, PriceSeries>();
+  for (const r of rows) {
+    let s = out.get(r.symbol);
+    if (!s) out.set(r.symbol, (s = { days: [], closes: [], volumes: [] }));
+    s.days.push(r.day);
+    s.closes.push(r.close);
+    s.volumes.push(r.volume);
+  }
+  return out;
+}
+
+export type FundamentalSeries = Map<string, { asOf: string; value: number; currency: string | null }[]>;
+
+export async function loadFundamentals(symbols: string[]): Promise<Map<string, FundamentalSeries>> {
+  const db = await getDb();
+  const rows = symbols.length
+    ? await db.select().from(researchFundamentals).where(inArray(researchFundamentals.symbol, symbols)).orderBy(researchFundamentals.asOf)
+    : [];
+  const out = new Map<string, FundamentalSeries>();
+  for (const r of rows) {
+    let m = out.get(r.symbol);
+    if (!m) out.set(r.symbol, (m = new Map()));
+    let arr = m.get(r.metric);
+    if (!arr) m.set(r.metric, (arr = []));
+    arr.push({ asOf: r.asOf, value: r.value, currency: r.currency });
+  }
+  return out;
+}
+
+/** Trading currency per symbol, as reported by the price provider. */
+export async function loadCurrencies(symbols: string[]): Promise<Map<string, string>> {
+  const records = await fetchRecords(symbols, "prices");
+  const out = new Map<string, string>();
+  for (const [s, r] of records) if (typeof r.meta?.currency === "string") out.set(s, r.meta.currency);
+  return out;
+}
+
+export async function fetchTimes(symbols: string[], kind: "prices" | "fundamentals") {
+  const records = await fetchRecords(symbols, kind);
+  return new Map([...records].map(([s, r]) => [s, { at: r.fetchedAt.toISOString(), status: r.status }]));
+}
