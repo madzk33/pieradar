@@ -233,3 +233,17 @@ export const researchRuns = pgTable(
   },
   (t) => [index("research_runs_saved_idx").on(t.savedAt)],
 );
+
+/** Back-test results, versioned by the scoring config that produced them. */
+export const researchBacktests = pgTable(
+  "research_backtests",
+  {
+    id: serial("id").primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    configVersion: text("config_version").notNull(),
+    universeVersion: text("universe_version").notNull(),
+    params: jsonb("params").notNull(),
+    result: jsonb("result").notNull(),
+  },
+  (t) => [index("research_backtests_created_idx").on(t.createdAt)],
+);

@@ -22,8 +22,8 @@ export function median(xs: number[]): number | null {
 }
 
 /** Positive values of a multiple over roughly the last two years (quarterly points). */
-function multipleHistory(f: FundamentalSeries | undefined, metric: string): number[] {
-  const cutoff = new Date(Date.now() - 2.2 * 365 * 86_400_000).toISOString().slice(0, 10);
+function multipleHistory(f: FundamentalSeries | undefined, metric: string, asOf: Date): number[] {
+  const cutoff = new Date(asOf.getTime() - 2.2 * 365 * 86_400_000).toISOString().slice(0, 10);
   return (f?.get(metric) ?? []).filter((p) => p.asOf >= cutoff && p.value > 0).map((p) => p.value);
 }
 
@@ -36,7 +36,7 @@ export type Convert = (value: number, from: string | null, to: string) => number
  * London-listed company may report in USD), so amounts are converted before
  * being compared.
  */
-export function rawValuation(f: FundamentalSeries | undefined, fp: FundamentalProfile, convert?: Convert) {
+export function rawValuation(f: FundamentalSeries | undefined, fp: FundamentalProfile, convert?: Convert, evalDate: Date = new Date()) {
   const pe = latest(f, "trailingPeRatio");
   const fpe = latest(f, "trailingForwardPeRatio");
   const ps = latest(f, "trailingPsRatio");
@@ -66,8 +66,8 @@ export function rawValuation(f: FundamentalSeries | undefined, fp: FundamentalPr
     pb: pb && pb.value > 0 ? pb.value : null,
     evEbitda: ev && ev.value > 0 ? ev.value : null,
     fcfYield: mc && mc.value > 0 && fcfInMcCcy != null ? fcfInMcCcy / mc.value : null,
-    peHistory: multipleHistory(f, "trailingPeRatio"),
-    psHistory: multipleHistory(f, "trailingPsRatio"),
+    peHistory: multipleHistory(f, "trailingPeRatio", evalDate),
+    psHistory: multipleHistory(f, "trailingPsRatio", evalDate),
   };
 }
 export type RawValuation = ReturnType<typeof rawValuation>;

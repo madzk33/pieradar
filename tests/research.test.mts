@@ -8,7 +8,10 @@ import { modeScore, percentileRanks } from "../src/lib/research/engine/scoring";
 import { allocate, validateEdits, type AllocCandidate, type AllocConstraints } from "../src/lib/research/engine/allocate";
 import { covariance } from "../src/lib/research/engine/covariance";
 import type { FundamentalProfile, Technicals, Factors } from "../src/lib/research/engine/types";
-import type { PriceSeries } from "../src/lib/research/data/store";
+import type { FundamentalSeries, PriceSeries } from "../src/lib/research/data/store";
+import { Book } from "../src/lib/research/engine/book";
+import { pointInTimeFundamentals } from "../src/lib/research/engine/pit";
+import { checkEligibility } from "../src/lib/research/engine/eligibility";
 
 let passed = 0;
 const test = async (name: string, fn: () => void | Promise<void>) => {
@@ -176,6 +179,44 @@ await test("manual edits are validated against the same limits", () => {
   );
   assert.ok(problems.some((p) => p.includes("A exceeds")));
   assert.ok(problems.some((p) => p.includes("Technology exceeds")));
+});
+
+// ─── back-test accounting & point-in-time data ───────────────────────────────
+
+await test("back-test book: costs follow what actually trades, including drift", () => {
+  const b = new Book(0.002);
+  const first = b.step(new Map([["A", 0.5], ["B", 0.5]]), (id) => (id === "A" ? 0.1 : -0.1));
+  assert.ok(Math.abs(first.turnover - 1) < 1e-12, "initial buy trades 100%");
+  assert.ok(Math.abs(first.ret - (0 - 0.002)) < 1e-12);
+  // Holdings drifted to 55/45; rebalancing back to 50/50 trades 10%, not 0%.
+  const second = b.step(new Map([["A", 0.5], ["B", 0.5]]), () => 0);
+  assert.ok(Math.abs(second.turnover - 0.1) < 1e-9, `turnover ${second.turnover}`);
+  // Selling everything into cash costs the full sale; a small new book doesn't inflate it.
+  const third = b.step(new Map([["C", 0.02]]), () => 0);
+  assert.ok(Math.abs(third.turnover - 1.02) < 1e-9);
+  assert.ok(Math.abs(third.ret + 1.02 * 0.002) < 1e-12);
+});
+
+await test("point-in-time valuation: rolled forward by price, dated when usable, staleness still visible", () => {
+  const prices: PriceSeries = { days: ["2024-01-02", "2024-06-03", "2025-06-02"], closes: [100, 120, 150], volumes: [1, 1, 1] };
+  const f: FundamentalSeries = new Map([
+    ["trailingPeRatio", [{ asOf: "2024-01-02", value: 20, currency: null }]],
+    ["annualTotalRevenue", [{ asOf: "2023-12-31", value: 1, currency: "USD" }, { asOf: "2024-12-31", value: 2, currency: "USD" }]],
+  ]);
+  const pit = pointInTimeFundamentals(f, new Date("2024-06-03T23:59:59Z"), prices)!;
+  const pe = pit.get("trailingPeRatio")!;
+  assert.equal(pe.length, 1);
+  assert.ok(Math.abs(pe[0].value - 24) < 1e-9, "P/E scales with price");
+  assert.equal(pe[0].asOf, "2024-01-09", "dated a week after the snapshot, not the evaluation date");
+  assert.equal(pit.get("annualTotalRevenue")!.length, 1, "FY2024 not yet published in June 2024");
+  // A year and a half later the same snapshot is stale for live rules but accepted by a looser back-test limit.
+  const later = pointInTimeFundamentals(f, new Date("2025-06-02T23:59:59Z"), prices)!.get("trailingPeRatio")!;
+  const val = { asOf: later[0].asOf } as Parameters<typeof checkEligibility>[0]["val"];
+  const tech = { lastDay: "2025-06-02", historyDays: 400, avgTradedValue: null } as unknown as Technicals;
+  const fund = { years: 3, latestAnnual: "2024-12-31" } as FundamentalProfile;
+  const base = { kind: "stock" as const, tech, fund, val, hasLiveQuote: true, fxToUsd: 1, marketCapUsd: 1e11, excludedReasons: [], asOf: new Date("2025-06-02") };
+  assert.equal(checkEligibility(base).status, "insufficient_evidence");
+  assert.equal(checkEligibility({ ...base, maxValuationAgeDays: 600 }).status, "eligible");
 });
 
 console.log(`\n${passed} passed`);

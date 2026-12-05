@@ -1,6 +1,6 @@
 {
   "name": "pieradar",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -16,7 +16,8 @@
     "t212:setup": "tsx scripts/t212-setup.mts",
     "fast": "next build && next start",
     "research:universe": "tsx scripts/research-universe.mts",
-    "research:run": "tsx scripts/research-run.mts"
+    "research:run": "tsx scripts/research-run.mts",
+    "research:backtest": "tsx scripts/research-backtest.mts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.10",

@@ -5,6 +5,8 @@ import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import clsx from "clsx";
+import Link from "next/link";
+import { stockHref } from "@/lib/links";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, SlidersHorizontal, X, ArrowDownWideNarrow, ArrowUpNarrowWide, RefreshCw, SearchX } from "lucide-react";
 import { SORTS, type PieListResponse, type SortKey } from "@/lib/types";
@@ -229,7 +231,10 @@ export function Discover({
       {filters.ticker && (
         <div className="mt-1 flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-accent bg-accent-soft py-1 pl-3 pr-1 text-[13px] font-medium text-accent">
-            Pies holding {filters.ticker}
+            Pies holding{" "}
+            <Link href={stockHref(filters.ticker)} className="underline decoration-accent/40 underline-offset-2 hover:decoration-accent">
+              {filters.ticker}
+            </Link>
             <button
               type="button"
               aria-label="Clear stock filter"

@@ -10,6 +10,7 @@ import type { StockRank, StockRankingResponse } from "@/lib/repo";
 import { compact, pct, price, tone, toneText } from "@/lib/format";
 import { InstrumentLogo } from "./instrument-logo";
 import { StateBox } from "./discover";
+import { stockHref } from "@/lib/links";
 
 const TOP_PRESETS = [20, 30, 40, 50, 75, 100];
 
@@ -154,7 +155,7 @@ export function Stocks() {
               : `${data.totalStocks.toLocaleString()} stocks across ${data.totalPies.toLocaleString()} pies`
             : "Loading…"}
         </span>
-        <span className="hidden sm:inline">Click a stock to see every pie that holds it</span>
+        <span className="hidden sm:inline">Click a stock to open its page</span>
       </div>
 
       <div className="mt-2 overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
@@ -193,7 +194,7 @@ function StockRow({ s, max }: { s: StockRank; max: number }) {
   return (
     <li className="border-b border-line last:border-0">
       <Link
-        href={`/?ticker=${encodeURIComponent(s.ticker)}`}
+        href={stockHref(s.ticker)}
         className="grid grid-cols-[28px_32px_1fr_auto_16px] items-center gap-3 px-3 py-3 transition-colors hover:bg-surface-2 md:grid-cols-[36px_36px_minmax(0,1.3fr)_minmax(0,1fr)_110px_90px_16px] md:px-4"
       >
         <span

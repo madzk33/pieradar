@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import clsx from "clsx";
+import Link from "next/link";
+import { stockHref } from "@/lib/links";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { HoldingRow } from "@/lib/types";
 import { ago, pct, price, tone, toneText } from "@/lib/format";
@@ -62,13 +64,13 @@ export function HoldingsTable({ holdings }: { holdings: HoldingRow[] }) {
             {rows.map((h) => (
               <tr key={h.ticker} className="border-b border-line/60 last:border-0 hover:bg-surface-2/60">
                 <td className="py-2.5 pl-4 pr-3 md:pl-5">
-                  <div className="flex items-center gap-2.5">
+                  <Link href={stockHref(h.ticker)} className="group flex items-center gap-2.5">
                     <InstrumentLogo ticker={h.ticker} domain={h.domain} color={h.color} size={30} />
                     <div className="min-w-0">
-                      <div className="font-semibold">{h.ticker}</div>
+                      <div className="font-semibold group-hover:text-accent">{h.ticker}</div>
                       <div className="max-w-[160px] truncate text-[11.5px] text-muted md:max-w-[240px]">{h.name}</div>
                     </div>
-                  </div>
+                  </Link>
                 </td>
                 <td className="px-3 text-right tabular">{pct(h.target, { sign: false, digits: 1 })}</td>
                 <td className="px-3 text-right tabular text-muted">{pct(h.actual, { sign: false, digits: 1 })}</td>

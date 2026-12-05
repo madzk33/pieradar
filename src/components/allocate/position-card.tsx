@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import clsx from "clsx";
+import Link from "next/link";
+import { stockHref } from "@/lib/links";
 import { ChevronDown, ExternalLink, Trash2 } from "lucide-react";
 import type { CandidateDetail, ReportPosition } from "@/lib/research/run";
 import { FACTOR_LABELS } from "@/lib/research/engine/config";
@@ -42,7 +44,11 @@ export function PositionCard({
         <InstrumentLogo ticker={c.local} domain={null} color={null} size={36} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <h3 className="text-[15px] font-semibold">{c.name}</h3>
+            <h3 className="text-[15px] font-semibold">
+              <Link href={stockHref(c.id)} className="hover:text-accent hover:underline">
+                {c.name}
+              </Link>
+            </h3>
             <span className="text-[12px] text-muted">
               {c.id} · {c.market} · {c.sector}
             </span>

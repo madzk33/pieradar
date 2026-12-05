@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import clsx from "clsx";
+import Link from "next/link";
+import { stockHref } from "@/lib/links";
 import { Download, FileJson, Plus, Printer, RefreshCw, RotateCcw, Save, AlertTriangle, Check } from "lucide-react";
 import type { ResearchResult } from "@/lib/research/run";
 import { validateEdits } from "@/lib/research/engine/allocate";
@@ -307,7 +309,10 @@ export function Report({
             .filter((x) => x.status !== "eligible")
             .map((x) => (
               <li key={x.id} className="text-muted">
-                <span className="text-fg">{x.name}</span> ({x.id}) <Tag tone={x.status === "excluded" ? "neutral" : "warn"}>{x.status.replace("_", " ")}</Tag> {x.reasons.join("; ")}
+                <Link href={stockHref(x.id)} className="text-fg hover:text-accent hover:underline">
+                  {x.name}
+                </Link>{" "}
+                ({x.id}) <Tag tone={x.status === "excluded" ? "neutral" : "warn"}>{x.status.replace("_", " ")}</Tag> {x.reasons.join("; ")}
               </li>
             ))}
         </ul>

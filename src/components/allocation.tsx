@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import clsx from "clsx";
+import Link from "next/link";
+import { stockHref } from "@/lib/links";
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import type { HoldingRow } from "@/lib/types";
 import { pct, sliceColor } from "@/lib/format";
@@ -97,7 +99,9 @@ export function Allocation({ holdings, since }: { holdings: HoldingRow[]; since:
                   className={clsx("grid grid-cols-[22px_56px_1fr_auto] items-center gap-2 rounded-lg px-1.5 py-1", active === h.ticker && "bg-surface-2")}
                 >
                   <InstrumentLogo ticker={h.ticker} domain={h.domain} color={h.color} size={20} />
-                  <span className="truncate text-[12.5px] font-medium">{h.ticker}</span>
+                  <Link href={stockHref(h.ticker)} className="truncate text-[12.5px] font-medium hover:text-accent">
+                    {h.ticker}
+                  </Link>
                   <div className="relative h-2 rounded-full bg-surface-3">
                     <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${(h.target / maxW) * 100}%`, background: sliceColor(i) }} />
                     <div

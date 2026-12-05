@@ -12,14 +12,12 @@ import { z } from "zod";
 import { getDb, schema } from "../db/client";
 import { fetchTimes, loadCurrencies, loadFundamentals, loadPriceSeries, syncResearchFundamentals, syncResearchPrices, type PriceSeries } from "./data/store";
 import { financialsPageUrl, quotePageUrl, yahooFx, yahooQuotes, type LiveQuote } from "./data/yahoo";
-import { ALL_MARKETS, BENCHMARKS, UNIVERSE, UNIVERSE_BY_ID, UNIVERSE_VERSION, type UniverseEntry } from "./universe";
-import { CONFIG_VERSION, DEFAULT_MAX_HOLDINGS, MIN_COVERAGE, RISK_PROFILES, THRESHOLDS } from "./engine/config";
-import { computeTechnicals, maxDrawdown } from "./engine/technicals";
-import { classifyDip, computeFundamentals } from "./engine/fundamentals";
-import { assessValuation, median, rawValuation } from "./engine/valuation";
-import { checkEligibility } from "./engine/eligibility";
-import { buildScenarios } from "./engine/scenarios";
-import { computeFactors, modeScore, type ModeScore, type ScoringInput } from "./engine/scoring";
+import { ALL_MARKETS, BENCHMARKS, DEFAULT_CURRENCY, UNIVERSE, UNIVERSE_BY_ID, UNIVERSE_VERSION, type UniverseEntry } from "./universe";
+import { CONFIG_VERSION, DEFAULT_MAX_HOLDINGS, RISK_PROFILES, THRESHOLDS } from "./engine/config";
+import { maxDrawdown } from "./engine/technicals";
+import { median } from "./engine/valuation";
+import type { ModeScore } from "./engine/scoring";
+import { analyseUniverse, scoreAndQualify, withScenarios } from "./engine/evaluate";
 import { covariance } from "./engine/covariance";
 import { allocate, type AllocationOutcome, type AllocConstraints } from "./engine/allocate";
 import { risks, whyNow, whyThisAmount, whyThisStock } from "./engine/explain";
@@ -165,7 +163,6 @@ async function stageTracker(runId: string) {
   };
 }
 
-const DEFAULT_CCY: Record<string, string> = { US: "USD", UK: "GBp", DE: "EUR", FR: "EUR", NL: "EUR", ES: "EUR", CH: "CHF", CA: "CAD", BE: "EUR", AT: "EUR", PT: "EUR" };
 const isoDaysAgo = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10);
 
 export async function executeRun(runId: string, params: ResearchParams): Promise<void> {
@@ -222,7 +219,7 @@ async function research(runId: string, p: ResearchParams): Promise<ResearchResul
   const { quotes, currencies, fx } = await stage.run("quotes", "Fetching live prices and exchange rates", async () => {
     const quotes = await yahooQuotes(ids);
     const currencies = await loadCurrencies(ids);
-    for (const x of universe) if (!currencies.has(x.u.id)) currencies.set(x.u.id, DEFAULT_CCY[x.u.market]);
+    for (const x of universe) if (!currencies.has(x.u.id)) currencies.set(x.u.id, DEFAULT_CURRENCY[x.u.market]);
     const reporting = await loadFundamentals(ids);
     const needed = new Set([...currencies.values(), "USD"]);
     for (const f of reporting.values())
@@ -240,7 +237,7 @@ async function research(runId: string, p: ResearchParams): Promise<ResearchResul
     return { value: { quotes, currencies, fx: { toBase: fx, toUsd: usd } }, detail: `${quotes.size} of ${ids.length} live quotes, ${Object.keys(fx).length} currencies` };
   });
 
-  // 5. Analysis
+  // 5–7. Analysis, scenarios, scoring — the same shared pipeline the back-test replays.
   const analysed = await stage.run("analysis", "Analysing prices, financials and valuations", async () => {
     const convert = (v: number, from: string | null, to: string) => {
       if (!from) return null;
@@ -250,90 +247,37 @@ async function research(runId: string, p: ResearchParams): Promise<ResearchResul
       return a != null && b != null ? (v * a) / b : null;
     };
     const [series, benches, funds] = await Promise.all([loadPriceSeries(ids, isoDaysAgo(800)), loadPriceSeries(benchIds, isoDaysAgo(800)), loadFundamentals(ids)]);
-    const pre = universe.map(({ u, excludedReasons }) => {
+    const items = universe.map(({ u, excludedReasons }) => {
       const q = quotes.get(u.id);
-      const s = series.get(u.id);
-      const tech = s ? computeTechnicals(s, benches.get(BENCHMARKS[u.market]), q?.price) : null;
-      const fund = computeFundamentals(funds.get(u.id));
-      const raw = rawValuation(funds.get(u.id), fund, convert);
-      return { u, excludedReasons, q, s, tech, fund, raw };
-    });
-    // Sector medians for relative valuation and context.
-    const bySector = (k: (x: (typeof pre)[number]) => number | null) => {
-      const m = new Map<string, number[]>();
-      for (const x of pre) {
-        const v = k(x);
-        if (v != null && Number.isFinite(v)) m.set(x.u.sector, [...(m.get(x.u.sector) ?? []), v]);
-      }
-      return (s: string) => median(m.get(s) ?? []);
-    };
-    const medPe = bySector((x) => x.raw.pe);
-    const medPs = bySector((x) => x.raw.ps);
-    const medOp = bySector((x) => x.fund.operatingMargin);
-    const medGrowth = bySector((x) => x.fund.revenueCagr3y);
-    const value = pre.map((x) => {
-      const growth = x.fund.revenueCagr3y ?? x.fund.revenueGrowthYoY;
-      const val = assessValuation(x.raw, { pe: medPe(x.u.sector), ps: medPs(x.u.sector) }, growth, x.u.sector);
-      const dip = x.tech ? classifyDip(x.tech, x.fund, x.u.sector) : null;
-      const ccy = currencies.get(x.u.id)!;
-      const eligibility = checkEligibility({
-        kind: "stock",
-        tech: x.tech,
-        fund: x.fund.years ? x.fund : null,
-        val,
-        hasLiveQuote: !!x.q,
+      const ccy = currencies.get(u.id)!;
+      return {
+        u,
+        excludedReasons,
+        q,
+        s: series.get(u.id),
+        series: series.get(u.id),
+        bench: benches.get(BENCHMARKS[u.market]),
+        funds: funds.get(u.id),
+        livePrice: q?.price,
+        hasQuote: !!q,
+        ccy,
         fxToUsd: fx.toUsd[ccy] ?? null,
-        marketCapUsd: x.raw.marketCapUsd,
-        excludedReasons: [...x.excludedReasons, ...(fx.toBase[ccy] == null ? ["No exchange rate available for its currency"] : [])],
-      });
-      return { ...x, val, dip, eligibility, ccy, sectorMedians: { opMargin: medOp(x.u.sector), growth: medGrowth(x.u.sector) } };
+        fxToBase: fx.toBase[ccy] ?? null,
+      };
     });
+    const value = analyseUniverse(items, { asOf: new Date(), convert });
     const eligible = value.filter((x) => x.eligibility.status === "eligible").length;
     return { value, detail: `${eligible} eligible, ${value.filter((x) => x.eligibility.status === "insufficient_evidence").length} with insufficient evidence, ${value.filter((x) => x.eligibility.status === "excluded").length} excluded` };
   });
 
-  // 6. Scenarios
   const withScen = await stage.run("scenarios", "Modelling bull, base and bear scenarios", async () => {
-    const value = analysed.map((x) =>
-      x.eligibility.status === "eligible" && x.tech ? { ...x, scen: buildScenarios(x.tech.lastClose, x.fund, x.val, p.horizonYears) } : { ...x, scen: null as Scenarios | null },
-    );
+    const value = withScenarios(analysed, p.horizonYears);
     const n = value.filter((x) => x.scen?.available).length;
     return { value, detail: `${n} with scenario models, ${value.filter((x) => x.scen && !x.scen.available).length} without enough inputs` };
   });
 
-  // 7. Scoring & qualification
   const scored = await stage.run("scoring", "Scoring opportunities", async () => {
-    const pool = withScen.filter((x) => x.eligibility.status === "eligible" && x.tech);
-    const inputs: ScoringInput[] = pool.map((x) => ({ id: x.u.id, sector: x.u.sector, kind: "stock", tech: x.tech!, fund: x.fund, val: x.val, scen: x.scen }));
-    const factors = computeFactors(inputs);
-    const value = pool.map((x, i) => {
-      const scores: Partial<Record<Mode, ModeScore>> = {};
-      const qualification: Partial<Record<Mode, { qualified: boolean; reasons: string[] }>> = {};
-      for (const m of modes) {
-        const s = modeScore(factors[i], m, p.preferSectors.includes(x.u.sector) ? 5 : 0);
-        scores[m] = s;
-        const reasons: string[] = [];
-        const th = THRESHOLDS[m];
-        if (s.coverage < MIN_COVERAGE) reasons.push(`Insufficient evidence: only ${Math.round(s.coverage * 100)}% of this strategy's factors have data`);
-        if (s.score == null || s.score < th.minScore) reasons.push(`Score ${s.score == null ? "n/a" : Math.round(s.score)} below ${th.minScore}`);
-        if (x.tech!.volAnnual != null && x.tech!.volAnnual > profile.maxVol) reasons.push(`Volatility above your risk setting (${Math.round(profile.maxVol * 100)}%)`);
-        if (m === "dip") {
-          if (!x.dip || x.dip.class === "not_a_dip") reasons.push("No meaningful price decline");
-          if (x.dip?.class === "value_trap") reasons.push(`Possible value trap: ${x.dip.deteriorationSignals.join("; ")}`);
-          if (x.dip?.class === "deep_dip") {
-            if (!profile.allowDeepDips) reasons.push("Deep dips excluded at low risk tolerance");
-            if ((s.score ?? 0) < th.deepDipMinScore) reasons.push(`Deep dips need a score of ${th.deepDipMinScore}+`);
-            if ((factors[i].financialStrength ?? 0) < 50) reasons.push("Deep dips need above-median financial strength");
-          }
-        }
-        if (m === "upside" && (factors[i].growth ?? 0) < 50) reasons.push("Growth below the universe median");
-        if (x.scen?.available && (x.scen.expectedReturn ?? 0) < 0)
-          reasons.push(`Scenario model expects a decline (probability-weighted ${((x.scen.expectedReturn ?? 0) * 100).toFixed(0)}% over 12 months)`);
-        if (m === "sip" && x.dip?.class === "value_trap") reasons.push("Fundamental deterioration signals");
-        qualification[m] = { qualified: reasons.length === 0, reasons };
-      }
-      return { ...x, factors: factors[i], scores, qualification };
-    });
+    const value = scoreAndQualify(withScen, modes, p.risk, p.preferSectors);
     const q = modes.map((m) => `${m.toUpperCase()}: ${value.filter((x) => x.qualification[m]?.qualified).length}`).join(", ");
     return { value, detail: `${value.length} scored; qualifying — ${q}` };
   });

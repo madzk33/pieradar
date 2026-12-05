@@ -94,7 +94,10 @@ export function AllocateForm({ busy, error, onSubmit }: { busy: boolean; error: 
         <h1 className="text-[26px] font-bold tracking-tight md:text-[32px]">Allocate</h1>
         <p className="mt-1 text-[14px] text-muted">
           Enter an amount and pick a strategy. PieRadar screens {"~360"} large companies on Trading 212&apos;s markets using real prices and
-          financials, then proposes how to split the money, and explains every choice.
+          financials, then proposes how to split the money, and explains every choice.{" "}
+          <a href="/allocate/backtest" className="text-accent hover:underline">
+            How has it done historically?
+          </a>
         </p>
       </div>
 

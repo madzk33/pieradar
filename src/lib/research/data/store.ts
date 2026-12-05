@@ -10,6 +10,22 @@ import { yahooDaily, yahooFundamentals } from "./yahoo";
 const { researchPrices, researchFundamentals, researchFetches } = schema;
 
 const HOUR = 3_600_000;
+/** Failed fetches are retried after this long rather than on every request. */
+const ERROR_RETRY_MS = 2 * HOUR;
+
+const isStale = (r: { status: string; fetchedAt: Date } | undefined, maxAgeMs: number) =>
+  !r || Date.now() - r.fetchedAt.getTime() > (r.status === "error" ? ERROR_RETRY_MS : maxAgeMs);
+
+/** One fetch per symbol and kind at a time within this process; concurrent callers share it. */
+const g = globalThis as unknown as { __researchInflight?: Map<string, Promise<void>> };
+const inflight = (g.__researchInflight ??= new Map());
+function once(key: string, fn: () => Promise<void>): Promise<void> {
+  const running = inflight.get(key);
+  if (running) return running;
+  const p = fn().finally(() => inflight.delete(key));
+  inflight.set(key, p);
+  return p;
+}
 const PRICE_YEARS = 5;
 
 async function fetchRecords(symbols: string[], kind: "prices" | "fundamentals") {
@@ -35,14 +51,19 @@ export interface SyncStats {
   failed: string[];
 }
 
-/** Bring daily prices up to date for symbols not refreshed within `maxAgeHours`. */
-export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, concurrency = 4): Promise<SyncStats> {
+/**
+ * Bring daily prices up to date for symbols not refreshed within `maxAgeHours`.
+ *
+ * Prices are dividend/split-adjusted, and the provider rescales the whole
+ * history after each event. Incremental fetches overlap the stored data by a
+ * week; if the overlapping closes no longer match, history was rescaled and
+ * the symbol's full history is re-downloaded (otherwise every dividend or
+ * split would appear as a fake price jump at the join).
+ */
+export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, concurrency = 4, opts: { full?: boolean } = {}): Promise<SyncStats> {
   const db = await getDb();
   const records = await fetchRecords(symbols, "prices");
-  const stale = symbols.filter((s) => {
-    const r = records.get(s);
-    return !r || r.status === "error" || Date.now() - r.fetchedAt.getTime() > maxAgeHours * HOUR;
-  });
+  const stale = opts.full ? symbols : symbols.filter((s) => isStale(records.get(s), maxAgeHours * HOUR));
   const lastDays = stale.length
     ? await db
         .select({ symbol: researchPrices.symbol, last: max(researchPrices.day) })
@@ -53,13 +74,31 @@ export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, co
   const lastBy = new Map(lastDays.map((l) => [l.symbol, l.last]));
   const failed: string[] = [];
   let fetched = 0;
-  await mapLimit(stale, concurrency, async (symbol) => {
+  await mapLimit(stale, concurrency, (symbol) => once(`prices:${symbol}`, async () => {
     try {
-      const last = lastBy.get(symbol);
-      const from = last
-        ? Math.floor(new Date(last + "T00:00:00Z").getTime() / 1000) - 7 * 86_400 // overlap a week for late adjustments
-        : Math.floor(Date.now() / 1000) - PRICE_YEARS * 365 * 86_400;
-      const { bars, currency, exchange } = await yahooDaily(symbol, from);
+      const last = opts.full ? undefined : lastBy.get(symbol);
+      const fullFrom = Math.floor(Date.now() / 1000) - PRICE_YEARS * 365 * 86_400;
+      const from = last ? Math.floor(new Date(last + "T00:00:00Z").getTime() / 1000) - 7 * 86_400 : fullFrom;
+      let { bars, currency, exchange } = await yahooDaily(symbol, from);
+      let rebuild = !last;
+      if (last && bars.length) {
+        const stored = await db
+          .select({ day: researchPrices.day, close: researchPrices.close })
+          .from(researchPrices)
+          .where(and(eq(researchPrices.symbol, symbol), sql`${researchPrices.day} >= ${bars[0].day}`, sql`${researchPrices.day} <= ${last}`));
+        const byDay = new Map(stored.map((r) => [r.day, r.close]));
+        const rescaled = bars.some((b) => {
+          const old = byDay.get(b.day);
+          return old != null && Math.abs(b.close / old - 1) > 0.0005;
+        });
+        if (rescaled) {
+          ({ bars, currency, exchange } = await yahooDaily(symbol, fullFrom));
+          rebuild = true;
+        }
+      }
+      // Upserts overwrite every day the provider returned; on a rebuild, rows older than the new
+      // window are then removed. Readers never see an empty history (no delete-then-insert gap),
+      // and no explicit transaction is needed (the local embedded database runs one connection).
       for (let i = 0; i < bars.length; i += 1000) {
         await db
           .insert(researchPrices)
@@ -69,13 +108,14 @@ export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, co
             set: { close: sql`excluded.close`, volume: sql`excluded.volume` },
           });
       }
+      if (rebuild && bars.length) await db.delete(researchPrices).where(and(eq(researchPrices.symbol, symbol), sql`${researchPrices.day} < ${bars[0].day}`));
       await recordFetch(symbol, "prices", bars.length ? "ok" : "empty", null, { currency, exchange });
       fetched++;
     } catch (err) {
       failed.push(symbol);
       await recordFetch(symbol, "prices", "error", String((err as Error).message ?? err).slice(0, 200));
     }
-  });
+  }));
   return { checked: symbols.length, fetched, failed };
 }
 
@@ -83,13 +123,10 @@ export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, co
 export async function syncResearchFundamentals(symbols: string[], maxAgeDays = 3, concurrency = 4): Promise<SyncStats> {
   const db = await getDb();
   const records = await fetchRecords(symbols, "fundamentals");
-  const stale = symbols.filter((s) => {
-    const r = records.get(s);
-    return !r || r.status === "error" || Date.now() - r.fetchedAt.getTime() > maxAgeDays * 24 * HOUR;
-  });
+  const stale = symbols.filter((s) => isStale(records.get(s), maxAgeDays * 24 * HOUR));
   const failed: string[] = [];
   let fetched = 0;
-  await mapLimit(stale, concurrency, async (symbol) => {
+  await mapLimit(stale, concurrency, (symbol) => once(`fundamentals:${symbol}`, async () => {
     try {
       const points = await yahooFundamentals(symbol);
       for (let i = 0; i < points.length; i += 500) {
@@ -107,7 +144,7 @@ export async function syncResearchFundamentals(symbols: string[], maxAgeDays = 3
       failed.push(symbol);
       await recordFetch(symbol, "fundamentals", "error", String((err as Error).message ?? err).slice(0, 200));
     }
-  });
+  }));
   return { checked: symbols.length, fetched, failed };
 }
 
