@@ -1,0 +1,412 @@
+{
+ "reviews": [
+  {
+   "asOf": "2026-09-30",
+   "recordedAt": "2026-12-14T11:52:52.328Z",
+   "ranked": 486,
+   "picks": [
+    {
+     "id": "MU",
+     "name": "Micron Technology",
+     "sector": "Technology",
+     "t212Ticker": "MU_US_EQ",
+     "rank": 2,
+     "weight": 0.09
+    },
+    {
+     "id": "GOOGL",
+     "name": "Alphabet (Class A)",
+     "sector": "Communication Services",
+     "t212Ticker": "GOOGL_US_EQ",
+     "rank": 50,
+     "weight": 0.09
+    },
+    {
+     "id": "AMD",
+     "name": "Advanced Micro Devices",
+     "sector": "Technology",
+     "t212Ticker": "AMD_US_EQ",
+     "rank": 24,
+     "weight": 0.09
+    },
+    {
+     "id": "INTC",
+     "name": "Intel",
+     "sector": "Technology",
+     "t212Ticker": "INTC_US_EQ",
+     "rank": 9,
+     "weight": 0.068993
+    },
+    {
+     "id": "JNJ",
+     "name": "Johnson & Johnson",
+     "sector": "Health Care",
+     "t212Ticker": "JNJ_US_EQ",
+     "rank": 14,
+     "weight": 0.066267
+    },
+    {
+     "id": "LRCX",
+     "name": "Lam Research",
+     "sector": "Technology",
+     "t212Ticker": "LRCX_US_EQ",
+     "rank": 12,
+     "weight": 0.043527
+    },
+    {
+     "id": "AMAT",
+     "name": "Applied Materials",
+     "sector": "Technology",
+     "t212Ticker": "AMAT_US_EQ",
+     "rank": 11,
+     "weight": 0.043276
+    },
+    {
+     "id": "SNDK",
+     "name": "Sandisk",
+     "sector": "Technology",
+     "t212Ticker": "SNDK1_US_EQ",
+     "rank": 1,
+     "weight": 0.042814
+    },
+    {
+     "id": "DELL",
+     "name": "Dell Technologies",
+     "sector": "Technology",
+     "t212Ticker": "DELL_US_EQ",
+     "rank": 8,
+     "weight": 0.040822
+    },
+    {
+     "id": "MRK",
+     "name": "Merck & Co",
+     "sector": "Health Care",
+     "t212Ticker": "MRK_US_EQ",
+     "rank": 18,
+     "weight": 0.035548
+    },
+    {
+     "id": "STX",
+     "name": "Seagate Technology",
+     "sector": "Technology",
+     "t212Ticker": "STX_US_EQ",
+     "rank": 5,
+     "weight": 0.034324
+    },
+    {
+     "id": "CAT",
+     "name": "Caterpillar",
+     "sector": "Industrials",
+     "t212Ticker": "CAT_US_EQ",
+     "rank": 37,
+     "weight": 0.03097
+    },
+    {
+     "id": "PANW",
+     "name": "Palo Alto Networks",
+     "sector": "Technology",
+     "t212Ticker": "PANW_US_EQ",
+     "rank": 30,
+     "weight": 0.028245
+    },
+    {
+     "id": "WDC",
+     "name": "Western Digital",
+     "sector": "Technology",
+     "t212Ticker": "WDC_US_EQ",
+     "rank": 4,
+     "weight": 0.027537
+    },
+    {
+     "id": "CRWD",
+     "name": "Crowdstrike",
+     "sector": "Technology",
+     "t212Ticker": "CRWD_US_EQ",
+     "rank": 39,
+     "weight": 0.021864
+    },
+    {
+     "id": "MRVL",
+     "name": "Marvell Technology",
+     "sector": "Technology",
+     "t212Ticker": "MRVL_US_EQ",
+     "rank": 35,
+     "weight": 0.019363
+    },
+    {
+     "id": "AMGN",
+     "name": "Amgen",
+     "sector": "Health Care",
+     "t212Ticker": "AMGN_US_EQ",
+     "rank": 43,
+     "weight": 0.017982
+    },
+    {
+     "id": "VLO",
+     "name": "Valero Energy",
+     "sector": "Energy",
+     "t212Ticker": "VLO_US_EQ",
+     "rank": 6,
+     "weight": 0.014649
+    },
+    {
+     "id": "LITE",
+     "name": "Lumentum",
+     "sector": "Technology",
+     "t212Ticker": "LITE_US_EQ",
+     "rank": 3,
+     "weight": 0.014642
+    },
+    {
+     "id": "FTNT",
+     "name": "Fortinet",
+     "sector": "Technology",
+     "t212Ticker": "FTNT_US_EQ",
+     "rank": 16,
+     "weight": 0.013294
+    },
+    {
+     "id": "WELL",
+     "name": "Welltower",
+     "sector": "Real Estate",
+     "t212Ticker": "HCN_US_EQ",
+     "rank": 48,
+     "weight": 0.012735
+    },
+    {
+     "id": "MPC",
+     "name": "Marathon Petroleum",
+     "sector": "Energy",
+     "t212Ticker": "MPC_US_EQ",
+     "rank": 10,
+     "weight": 0.012613
+    },
+    {
+     "id": "PSX",
+     "name": "Phillips 66",
+     "sector": "Energy",
+     "t212Ticker": "PSX_US_EQ",
+     "rank": 13,
+     "weight": 0.010663
+    },
+    {
+     "id": "BNY",
+     "name": "Bank of New York Mellon",
+     "sector": "Financials",
+     "t212Ticker": "BK_US_EQ",
+     "rank": 23,
+     "weight": 0.009286
+    },
+    {
+     "id": "CSX",
+     "name": "CSX",
+     "sector": "Industrials",
+     "t212Ticker": "CSX_US_EQ",
+     "rank": 20,
+     "weight": 0.008233
+    },
+    {
+     "id": "HPE",
+     "name": "Hewlett Packard Enterprise",
+     "sector": "Technology",
+     "t212Ticker": "HPE_US_EQ",
+     "rank": 26,
+     "weight": 0.007782
+    },
+    {
+     "id": "BE",
+     "name": "Bloom Energy",
+     "sector": "Industrials",
+     "t212Ticker": "BE_US_EQ",
+     "rank": 27,
+     "weight": 0.007362
+    },
+    {
+     "id": "MRNA",
+     "name": "Moderna",
+     "sector": "Health Care",
+     "t212Ticker": "MRNA_US_EQ",
+     "rank": 25,
+     "weight": 0.007061
+    },
+    {
+     "id": "FDX",
+     "name": "FedEx",
+     "sector": "Industrials",
+     "t212Ticker": "FDX_US_EQ",
+     "rank": 17,
+     "weight": 0.006825
+    },
+    {
+     "id": "CIEN",
+     "name": "Ciena",
+     "sector": "Technology",
+     "t212Ticker": "CIEN_US_EQ",
+     "rank": 7,
+     "weight": 0.006532
+    },
+    {
+     "id": "TGT",
+     "name": "Target",
+     "sector": "Consumer Staples",
+     "t212Ticker": "TGT_US_EQ",
+     "rank": 29,
+     "weight": 0.006369
+    },
+    {
+     "id": "ROST",
+     "name": "Ross Stores",
+     "sector": "Consumer Discretionary",
+     "t212Ticker": "ROST_US_EQ",
+     "rank": 38,
+     "weight": 0.006043
+    },
+    {
+     "id": "TER",
+     "name": "Teradyne",
+     "sector": "Technology",
+     "t212Ticker": "TER_US_EQ",
+     "rank": 21,
+     "weight": 0.005989
+    },
+    {
+     "id": "TRGP",
+     "name": "Targa Resources",
+     "sector": "Energy",
+     "t212Ticker": "TRGP_US_EQ",
+     "rank": 19,
+     "weight": 0.005678
+    },
+    {
+     "id": "SLB",
+     "name": "SLB",
+     "sector": "Energy",
+     "t212Ticker": "SLB_US_EQ",
+     "rank": 47,
+     "weight": 0.00561
+    },
+    {
+     "id": "KEYS",
+     "name": "Keysight Technologies",
+     "sector": "Technology",
+     "t212Ticker": "KEYS_US_EQ",
+     "rank": 36,
+     "weight": 0.005155
+    },
+    {
+     "id": "STT",
+     "name": "State Street",
+     "sector": "Financials",
+     "t212Ticker": "STT_US_EQ",
+     "rank": 15,
+     "weight": 0.004891
+    },
+    {
+     "id": "COHR",
+     "name": "Coherent",
+     "sector": "Technology",
+     "t212Ticker": "IIVI_US_EQ",
+     "rank": 31,
+     "weight": 0.004884
+    },
+    {
+     "id": "FIX",
+     "name": "Comfort Systems USA",
+     "sector": "Industrials",
+     "t212Ticker": "FIX_US_EQ",
+     "rank": 44,
+     "weight": 0.004587
+    },
+    {
+     "id": "NUE",
+     "name": "Nucor",
+     "sector": "Materials",
+     "t212Ticker": "NUE_US_EQ",
+     "rank": 33,
+     "weight": 0.004471
+    },
+    {
+     "id": "CAH",
+     "name": "Cardinal Health",
+     "sector": "Health Care",
+     "t212Ticker": "CAH_US_EQ",
+     "rank": 45,
+     "weight": 0.004073
+    },
+    {
+     "id": "ILMN",
+     "name": "Illumina",
+     "sector": "Health Care",
+     "t212Ticker": "ILMN_US_EQ",
+     "rank": 28,
+     "weight": 0.003712
+    },
+    {
+     "id": "CNC",
+     "name": "Centene",
+     "sector": "Health Care",
+     "t212Ticker": "CNC_US_EQ",
+     "rank": 22,
+     "weight": 0.002913
+    },
+    {
+     "id": "STLD",
+     "name": "Steel Dynamics",
+     "sector": "Materials",
+     "t212Ticker": "STLD_US_EQ",
+     "rank": 34,
+     "weight": 0.002675
+    },
+    {
+     "id": "PFG",
+     "name": "Principal Financial Group",
+     "sector": "Financials",
+     "t212Ticker": "PFG_US_EQ",
+     "rank": 46,
+     "weight": 0.001865
+    },
+    {
+     "id": "EXPD",
+     "name": "Expeditors International of Washington",
+     "sector": "Industrials",
+     "t212Ticker": "EXPD_US_EQ",
+     "rank": 49,
+     "weight": 0.00183
+    },
+    {
+     "id": "JBHT",
+     "name": "JB Hunt Transport Services",
+     "sector": "Industrials",
+     "t212Ticker": "JBHT_US_EQ",
+     "rank": 32,
+     "weight": 0.001801
+    },
+    {
+     "id": "VTRS",
+     "name": "Viatris",
+     "sector": "Health Care",
+     "t212Ticker": "MYL_US_EQ",
+     "rank": 42,
+     "weight": 0.001609
+    },
+    {
+     "id": "NDSN",
+     "name": "Nordson",
+     "sector": "Industrials",
+     "t212Ticker": "NDSN_US_EQ",
+     "rank": 40,
+     "weight": 0.001469
+    },
+    {
+     "id": "APA",
+     "name": "APA",
+     "sector": "Energy",
+     "t212Ticker": "APA_US_EQ",
+     "rank": 41,
+     "weight": 0.001166
+    }
+   ],
+   "dropped": []
+  }
+ ]
+}

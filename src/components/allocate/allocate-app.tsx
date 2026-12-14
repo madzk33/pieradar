@@ -4,9 +4,11 @@ import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import type { ResearchResult } from "@/lib/research/run";
+import type { PlanResult } from "@/lib/research/plan";
 import { AllocateForm, type FormParams } from "./allocate-form";
 import { RunProgress, type Stage } from "./run-progress";
 import { Report } from "./report";
+import { PlanReport } from "./plan-report";
 import { SavedRuns } from "./saved-runs";
 
 interface RunResponse {
@@ -14,7 +16,7 @@ interface RunResponse {
   status: "running" | "done" | "error";
   stages: Stage[];
   params: FormParams;
-  result: ResearchResult | null;
+  result: ResearchResult | PlanResult | null;
   error: string | null;
   savedName: string | null;
 }
@@ -45,7 +47,7 @@ export function AllocateApp() {
       try {
         const res = await fetch("/api/research/runs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
         const json = (await res.json()) as { id?: string; error?: string };
-        if (!json.id) throw new Error(json.error ?? "Couldn't start research");
+        if (!json.id) throw new Error(json.error ?? "Couldn't make the plan");
         router.push(`${pathname}?run=${json.id}`, { scroll: true });
       } catch (err) {
         setStartError((err as Error).message);
@@ -80,5 +82,7 @@ export function AllocateApp() {
         </div>
       </div>
     );
-  return <Report key={run.id} runId={run.id} result={run.result} savedName={run.savedName} onRegenerate={() => start(run.params)} onNew={() => router.push(pathname)} />;
+  if ("kind" in run.result)
+    return <PlanReport key={run.id} runId={run.id} result={run.result} savedName={run.savedName} busy={starting} error={startError} onRegenerate={() => start(run.params)} onNew={() => router.push(pathname)} />;
+  return <Report key={run.id} runId={run.id} result={run.result} savedName={run.savedName} onNew={() => router.push(pathname)} />;
 }

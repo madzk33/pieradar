@@ -16,4 +16,8 @@ export class Book {
     this.held = new Map([...target].map(([id, w]) => [id, end > 0 ? (w * (1 + r(id))) / end : 0]));
     return { ret: gross - cost, turnover };
   }
+  /** A period without trading: holdings drift with prices, no costs. */
+  hold(r: (id: string) => number) {
+    return this.step(new Map(this.held), r);
+  }
 }

@@ -1,6 +1,6 @@
 {
   "name": "pieradar",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -17,7 +17,9 @@
     "fast": "next build && next start",
     "research:universe": "tsx scripts/research-universe.mts",
     "research:run": "tsx scripts/research-run.mts",
-    "research:backtest": "tsx scripts/research-backtest.mts"
+    "research:backtest": "tsx scripts/research-backtest.mts",
+    "research:longtest": "tsx scripts/research-backtest.mts '{\"dataset\":\"sp500-pit\",\"start\":\"2012-01-01\",\"end\":\"2024-05-31\"}'",
+    "research:momentum": "tsx scripts/momentum-review.mts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.10",

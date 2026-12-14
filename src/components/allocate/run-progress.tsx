@@ -14,8 +14,8 @@ export interface Stage {
 export function RunProgress({ stages, error }: { stages: Stage[]; error: string | null }) {
   return (
     <div className="mx-auto max-w-[620px]">
-      <h2 className="text-[20px] font-semibold">Researching…</h2>
-      <p className="mt-1 text-[13px] text-muted">The first run of the day refreshes market data and can take a minute; later runs reuse it.</p>
+      <h2 className="text-[20px] font-semibold">Making your plan…</h2>
+      <p className="mt-1 text-[13px] text-muted">The first plan of the day refreshes prices and can take a minute; later ones reuse them.</p>
       <ol className="mt-5 space-y-2">
         {stages.length === 0 && (
           <li className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5 text-[13.5px] text-muted">
@@ -39,7 +39,7 @@ export function RunProgress({ stages, error }: { stages: Stage[]; error: string 
           );
         })}
       </ol>
-      {error && <p className="mt-4 rounded-xl border border-down/40 bg-down-soft p-3 text-[13px]">Research failed: {error}</p>}
+      {error && <p className="mt-4 rounded-xl border border-down/40 bg-down-soft p-3 text-[13px]">Couldn&apos;t make the plan: {error}</p>}
     </div>
   );
 }

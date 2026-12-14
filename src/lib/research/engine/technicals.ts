@@ -167,6 +167,7 @@ export function computeTechnicals(series: PriceSeries, benchmark: PriceSeries | 
     maxDrawdown1y: maxDrawdown(year),
     beta,
     relStrength6m,
+    mom12_1: closes.length > TRADING_DAYS ? closes[closes.length - 22] / closes[closes.length - 1 - TRADING_DAYS] - 1 : null,
     dipZ,
     avgTradedValue,
   };

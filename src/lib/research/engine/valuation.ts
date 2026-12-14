@@ -54,6 +54,20 @@ export function rawValuation(f: FundamentalSeries | undefined, fp: FundamentalPr
           ? convert(fcfPt.value, fcfPt.currency, mcPt.currency ?? "USD")
           : null
       : null;
+  // Dividends paid in the latest reported year, in the market value's currency. Taken from the same
+  // cash-flow statement as the latest free cash flow: a statement with no dividend line means none paid;
+  // no recent statement means unknown (never a silent 0%, and never an old payout carried forward).
+  const cfPt = f?.get("annualFreeCashFlow")?.at(-1) ?? null;
+  const cfRecent = !!cfPt && evalDate.getTime() - Date.parse(cfPt.asOf) <= 550 * 86_400_000;
+  const divPt = cfRecent ? (f?.get("annualCashDividendsPaid")?.find((p) => p.asOf === cfPt!.asOf) ?? null) : null;
+  const divInMcCcy =
+    divPt && mcPt
+      ? divPt.currency === mcPt.currency
+        ? Math.abs(divPt.value)
+        : convert
+          ? convert(Math.abs(divPt.value), divPt.currency, mcPt.currency ?? "USD")
+          : null
+      : null;
   const asOf = [pe, ps, mc].map((x) => x?.asOf).filter(Boolean).sort().at(-1) ?? null;
   return {
     asOf,
@@ -66,6 +80,7 @@ export function rawValuation(f: FundamentalSeries | undefined, fp: FundamentalPr
     pb: pb && pb.value > 0 ? pb.value : null,
     evEbitda: ev && ev.value > 0 ? ev.value : null,
     fcfYield: mc && mc.value > 0 && fcfInMcCcy != null ? fcfInMcCcy / mc.value : null,
+    dividendYield: mc && mc.value > 0 && cfRecent ? (divPt ? (divInMcCcy != null ? divInMcCcy / mc.value : null) : 0) : null,
     peHistory: multipleHistory(f, "trailingPeRatio", evalDate),
     psHistory: multipleHistory(f, "trailingPsRatio", evalDate),
   };
@@ -140,6 +155,7 @@ export function assessValuation(
     pb: raw.pb,
     evEbitda: raw.evEbitda,
     fcfYield: raw.fcfYield,
+    dividendYield: raw.dividendYield,
     ownHistoryPercentile,
     historyMultiple: useMultiple,
     history,

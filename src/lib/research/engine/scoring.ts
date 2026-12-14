@@ -5,7 +5,7 @@
  * final score is a weighted mean over the factors that have data, and the
  * share of weight with data is reported as coverage.
  */
-import { MODE_WEIGHTS, NOT_YET_ASSESSED } from "./config";
+import { MODE_WEIGHTS, NOT_YET_ASSESSED, type Weights } from "./config";
 import type { FactorKey, Factors, FundamentalProfile, Mode, Scenarios, Technicals, ValuationProfile } from "./types";
 
 export interface ScoringInput {
@@ -97,6 +97,7 @@ export function computeFactors(items: ScoringInput[]): Factors[] {
   const fcfYield = r((x) => (notFinancials(x) ? (x.val?.fcfYield ?? null) : null), true);
 
   const rel6m = r((x) => x.tech.relStrength6m);
+  const mom12 = r((x) => x.tech.mom12_1);
   const trend = items.map((x) => (x.tech.sma200 == null ? null : x.tech.lastClose > x.tech.sma200 ? 100 : 0));
   const stabilising = items.map((x) => (x.tech.macdHist == null ? null : x.tech.macdHist > 0 ? 100 : 0));
 
@@ -118,6 +119,7 @@ export function computeFactors(items: ScoringInput[]): Factors[] {
     consistency: mean([steadyGrowth[i], profitableYears[i], shallowDd[i]], 2),
     valuation: mean([cheapVsHistory[i], cheapPe[i], cheapPs[i], cheapEv[i], fcfYield[i]], 2),
     momentum: mean([rel6m[i], trend[i], stabilising[i]], 2),
+    longMomentum: mom12[i],
     risk: mean([lowVol[i], shallowDd[i], lowBeta[i]], 2),
     riskAdjustedUpside: upside[i],
     downsideRisk: mean([bearDepth[i], shallowDd[i], leverage[i]], 2),
@@ -134,8 +136,7 @@ export interface ModeScore {
 }
 
 /** Weighted score for a mode; factors without data are left out and reported. */
-export function modeScore(f: Factors, mode: Mode, preferenceBonus = 0): ModeScore {
-  const weights = MODE_WEIGHTS[mode];
+export function modeScore(f: Factors, mode: Mode, preferenceBonus = 0, weights: Weights = MODE_WEIGHTS[mode]): ModeScore {
   let num = 0;
   let den = 0;
   const contributions: ModeScore["contributions"] = [];

@@ -5,7 +5,11 @@
  * and a job is never queued twice: after a sleep or a slow run, the timers
  * collapse into one pending run instead of a backlog.
  */
+import { sql } from "drizzle-orm";
+import { getDb } from "../db/client";
+import { env } from "../env";
 import { marketsOpen } from "../market";
+import { updateTrackRecord } from "../research/track-record";
 import {
   discoverSweep,
   liveTick,
@@ -46,6 +50,19 @@ function every(ms: number, name: string, fn: () => Promise<unknown>) {
 const live = () => (marketsOpen() || process.env.DEMO_ALWAYS_LIVE !== "0" ? liveTick() : Promise.resolve({ skipped: 1 }));
 const refresh = () => refreshDue(400, 4);
 
+/**
+ * The embedded database has no background processes, so nothing reclaims old row
+ * versions or trims the write-ahead log. Left alone both grow without limit, and
+ * the next start has to replay the whole log before it can answer a request.
+ */
+export async function compactLocalDb() {
+  if (env.DATABASE_URL) return { skipped: 1 };
+  const db = await getDb();
+  await db.execute(sql`VACUUM`);
+  await db.execute(sql`CHECKPOINT`);
+  return { ok: 1 };
+}
+
 export function localSchedulerRunning() {
   return !!g.__prScheduler;
 }
@@ -79,9 +96,13 @@ export function startLocalScheduler() {
     return { refreshed: total };
   });
   enqueue("metrics", recomputeAllMetrics);
+  enqueue("track-record", () => updateTrackRecord());
+  enqueue("compact", compactLocalDb);
 
   every(20_000, "live", live);
   every(30_000, "refresh", refresh);
   every(3 * 60_000, "discover", () => discoverSweep());
   every(60 * 60_000, "history", syncHistory);
+  every(6 * 60 * 60_000, "track-record", () => updateTrackRecord());
+  every(10 * 60_000, "compact", compactLocalDb);
 }

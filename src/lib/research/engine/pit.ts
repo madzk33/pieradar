@@ -10,6 +10,8 @@
  *    then, so the latest one at least a week old is used, rolled forward to
  *    the date with the stock's own price change. The rolled point keeps the
  *    date it became usable (not the evaluation date), so its age is honest.
+ *  - Figures with a filing date (SEC filings) are usable from the next day:
+ *    many are filed after the close.
  */
 import type { FundamentalSeries, PriceSeries } from "../data/store";
 
@@ -62,7 +64,20 @@ export function pointInTimeFundamentals(f: FundamentalSeries | undefined, asOf: 
   const priceNow = closeAt(prices, day);
   const out: FundamentalSeries = new Map();
   for (const [metric, pts] of f) {
-    if (metric.startsWith("annual")) {
+    if (pts.some((p) => p.filed)) {
+      // Filing dates known (SEC filings): usable from the day after filing, no lag guess. Valuations are
+      // computed at that day's close from figures already filed, so they are usable the same day.
+      const sameDay = VALUATION_METRICS.has(metric);
+      const filed = pts.filter((p) => (sameDay ? (p.filed ?? p.asOf) <= day : (p.filed ?? p.asOf) < day));
+      // A restated period appears once per version: keep the latest one known by then.
+      const known = [...new Map(filed.map((p) => [p.asOf, p])).values()];
+      const last = known[known.length - 1];
+      if (sameDay && last) {
+        const priceThen = closeAt(prices, last.asOf);
+        if (priceNow && priceThen) known[known.length - 1] = { ...last, value: last.value * (priceNow / priceThen) };
+      }
+      out.set(metric, known);
+    } else if (metric.startsWith("annual")) {
       out.set(metric, pts.filter((p) => p.asOf <= annualCut));
     } else if (VALUATION_METRICS.has(metric)) {
       const known = pts.filter((p) => p.asOf <= valuationCut);

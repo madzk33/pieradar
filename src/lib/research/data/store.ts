@@ -2,7 +2,7 @@
  * Research data cache in Postgres: incremental daily prices and fundamentals,
  * with per-symbol fetch records for freshness checks.
  */
-import { and, eq, inArray, max, sql } from "drizzle-orm";
+import { and, eq, inArray, max, min, sql } from "drizzle-orm";
 import { getDb, schema } from "../../db/client";
 import { mapLimit } from "../../market";
 import { yahooDaily, yahooFundamentals } from "./yahoo";
@@ -27,6 +27,8 @@ function once(key: string, fn: () => Promise<void>): Promise<void> {
   return p;
 }
 const PRICE_YEARS = 5;
+/** When FUNDAMENTAL_METRICS last changed (annualCashDividendsPaid added). */
+const FUNDAMENTAL_METRICS_SINCE = new Date("2026-12-05T00:00:00Z");
 
 async function fetchRecords(symbols: string[], kind: "prices" | "fundamentals") {
   const db = await getDb();
@@ -60,7 +62,7 @@ export interface SyncStats {
  * the symbol's full history is re-downloaded (otherwise every dividend or
  * split would appear as a fake price jump at the join).
  */
-export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, concurrency = 4, opts: { full?: boolean } = {}): Promise<SyncStats> {
+export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, concurrency = 4, opts: { full?: boolean; years?: number } = {}): Promise<SyncStats> {
   const db = await getDb();
   const records = await fetchRecords(symbols, "prices");
   const stale = opts.full ? symbols : symbols.filter((s) => isStale(records.get(s), maxAgeHours * HOUR));
@@ -77,7 +79,7 @@ export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, co
   await mapLimit(stale, concurrency, (symbol) => once(`prices:${symbol}`, async () => {
     try {
       const last = opts.full ? undefined : lastBy.get(symbol);
-      const fullFrom = Math.floor(Date.now() / 1000) - PRICE_YEARS * 365 * 86_400;
+      const fullFrom = Math.floor(Date.now() / 1000) - (opts.years ?? PRICE_YEARS) * 365 * 86_400;
       const from = last ? Math.floor(new Date(last + "T00:00:00Z").getTime() / 1000) - 7 * 86_400 : fullFrom;
       let { bars, currency, exchange } = await yahooDaily(symbol, from);
       let rebuild = !last;
@@ -92,7 +94,10 @@ export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, co
           return old != null && Math.abs(b.close / old - 1) > 0.0005;
         });
         if (rescaled) {
-          ({ bars, currency, exchange } = await yahooDaily(symbol, fullFrom));
+          // Rebuild over at least the history already stored, so a dividend never shortens a longer download.
+          const [{ first }] = await db.select({ first: min(researchPrices.day) }).from(researchPrices).where(eq(researchPrices.symbol, symbol));
+          const firstSec = first ? Math.floor(new Date(first + "T00:00:00Z").getTime() / 1000) : fullFrom;
+          ({ bars, currency, exchange } = await yahooDaily(symbol, Math.min(fullFrom, firstSec)));
           rebuild = true;
         }
       }
@@ -123,7 +128,8 @@ export async function syncResearchPrices(symbols: string[], maxAgeHours = 12, co
 export async function syncResearchFundamentals(symbols: string[], maxAgeDays = 3, concurrency = 4): Promise<SyncStats> {
   const db = await getDb();
   const records = await fetchRecords(symbols, "fundamentals");
-  const stale = symbols.filter((s) => isStale(records.get(s), maxAgeDays * 24 * HOUR));
+  // Records fetched before the metric list last changed lack the new metrics: refetch them now.
+  const stale = symbols.filter((s) => isStale(records.get(s), maxAgeDays * 24 * HOUR) || records.get(s)!.fetchedAt < FUNDAMENTAL_METRICS_SINCE);
   const failed: string[] = [];
   let fetched = 0;
   await mapLimit(stale, concurrency, (symbol) => once(`fundamentals:${symbol}`, async () => {
@@ -174,7 +180,7 @@ export async function loadPriceSeries(symbols: string[], sinceDay: string): Prom
   return out;
 }
 
-export type FundamentalSeries = Map<string, { asOf: string; value: number; currency: string | null }[]>;
+export type FundamentalSeries = Map<string, { asOf: string; value: number; currency: string | null; filed?: string }[]>;
 
 export async function loadFundamentals(symbols: string[]): Promise<Map<string, FundamentalSeries>> {
   const db = await getDb();

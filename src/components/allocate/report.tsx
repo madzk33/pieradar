@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import clsx from "clsx";
 import Link from "next/link";
 import { stockHref } from "@/lib/links";
-import { Download, FileJson, Plus, Printer, RefreshCw, RotateCcw, Save, AlertTriangle, Check } from "lucide-react";
+import { Download, FileJson, Plus, Printer, RotateCcw, Save, AlertTriangle, Check } from "lucide-react";
 import type { ResearchResult } from "@/lib/research/run";
 import { validateEdits } from "@/lib/research/engine/allocate";
 import { PositionCard } from "./position-card";
@@ -22,13 +22,11 @@ export function Report({
   runId,
   result,
   savedName,
-  onRegenerate,
   onNew,
 }: {
   runId: string;
   result: ResearchResult;
   savedName: string | null;
-  onRegenerate: () => void;
   onNew: () => void;
 }) {
   const ccy = result.baseCurrency;
@@ -142,7 +140,6 @@ export function Report({
           </p>
         </div>
         <div className="flex flex-wrap gap-2 print:hidden">
-          <Btn onClick={onRegenerate} icon={<RefreshCw size={15} />}>Regenerate</Btn>
           <Btn onClick={() => exportFile("csv")} icon={<Download size={15} />}>CSV</Btn>
           <Btn onClick={() => exportFile("json")} icon={<FileJson size={15} />}>JSON</Btn>
           <Btn onClick={() => window.print()} icon={<Printer size={15} />}>Print / PDF</Btn>
@@ -150,6 +147,10 @@ export function Report({
         </div>
       </div>
 
+      <p className="rounded-xl border border-gold/40 bg-gold/10 p-3 text-[13px]">
+        <strong>Retired strategy.</strong> In the 2012–2024 test, Smart SIP, Smart Dip and High-Upside all returned less than the S&amp;P 500. This saved run is kept for
+        reference only; make a new plan instead of buying from it.
+      </p>
       <Disclosure />
 
       {/* Overview */}

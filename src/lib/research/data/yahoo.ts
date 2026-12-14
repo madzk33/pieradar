@@ -106,6 +106,7 @@ export const FUNDAMENTAL_METRICS = [
   "annualCashAndCashEquivalents",
   "annualStockholdersEquity",
   "annualInvestedCapital",
+  "annualCashDividendsPaid", // reported as a negative cash flow
   // trailing twelve months
   "trailingTotalRevenue",
   "trailingNetIncome",

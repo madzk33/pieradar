@@ -4,6 +4,7 @@
  */
 import { NextResponse } from "next/server";
 import { env } from "@/lib/env";
+import { syncMomentumPrices } from "@/lib/research/track-record";
 import { discoverSweep, liveTick, refreshDue, syncHistory } from "@/lib/sync/jobs";
 
 export const maxDuration = 300;
@@ -15,7 +16,13 @@ const JOBS: Record<string, () => Promise<unknown>> = {
   history: () => syncHistory(),
   // One daily catch-all for hosts that only allow daily crons (Vercel Hobby);
   // visits drive the frequent jobs (see lib/sync/freshness.ts).
-  daily: async () => ({ history: await syncHistory(), discover: await discoverSweep(200), refresh: await refreshDue(300, 8) }),
+  daily: async () => ({
+    history: await syncHistory(),
+    // Failures here must not stop the pie index from updating.
+    momentum: await syncMomentumPrices().catch((err: unknown) => ({ error: String(err) })),
+    discover: await discoverSweep(200),
+    refresh: await refreshDue(300, 8),
+  }),
 };
 
 export async function GET(req: Request, { params }: { params: Promise<{ job: string }> }) {

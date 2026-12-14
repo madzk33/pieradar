@@ -25,6 +25,8 @@ export interface Technicals {
   beta: number | null;
   /** 6-month return minus the market benchmark's. */
   relStrength6m: number | null;
+  /** Return from 12 months ago to 1 month ago (classic momentum; skips the latest month). */
+  mom12_1: number | null;
   /** Drawdown measured in units of the stock's own typical 3-month move. */
   dipZ: number | null;
   /** Average daily traded value over 3 months, in the trading currency. */
@@ -66,6 +68,8 @@ export interface ValuationProfile {
   pb: number | null;
   evEbitda: number | null;
   fcfYield: number | null;
+  /** Cash dividends paid last reported year / market value (0 if none reported). */
+  dividendYield: number | null;
   /** Where today's P/E (or P/S) sits within its own ~2-year history, 0..1 (0 = cheapest). */
   ownHistoryPercentile: number | null;
   historyMultiple: "pe" | "ps" | null;
@@ -91,6 +95,7 @@ export type FactorKey =
   | "consistency"
   | "valuation"
   | "momentum"
+  | "longMomentum"
   | "risk"
   | "riskAdjustedUpside"
   | "downsideRisk"

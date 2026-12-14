@@ -5,12 +5,12 @@
  */
 import type { FundamentalSeries, PriceSeries } from "../data/store";
 import type { UniverseEntry } from "../universe";
-import { RISK_PROFILES, MIN_COVERAGE, THRESHOLDS, type RiskTolerance } from "./config";
+import { RISK_PROFILES, MIN_COVERAGE, THRESHOLDS, type RiskTolerance, type Weights } from "./config";
 import { classifyDip, computeFundamentals } from "./fundamentals";
 import { computeTechnicals } from "./technicals";
 import { assessValuation, median, rawValuation, type Convert } from "./valuation";
 import { checkEligibility } from "./eligibility";
-import { buildScenarios } from "./scenarios";
+import { buildScenarios, type ScenarioOptions } from "./scenarios";
 import { computeFactors, modeScore, type ModeScore, type ScoringInput } from "./scoring";
 import type { Factors, Mode, Scenarios } from "./types";
 
@@ -69,9 +69,11 @@ export function analyseUniverse<T extends EvalItem>(items: T[], opts: { asOf: Da
 }
 export type Analysed<T extends EvalItem = EvalItem> = ReturnType<typeof analyseUniverse<T>>[number];
 
-export function withScenarios<T extends Analysed>(items: T[], horizonYears: number) {
+export function withScenarios<T extends Analysed>(items: T[], horizonYears: number, opts: Omit<ScenarioOptions, "vol"> = {}) {
   return items.map((x) =>
-    x.eligibility.status === "eligible" && x.tech ? { ...x, scen: buildScenarios(x.tech.lastClose, x.fund, x.val, horizonYears) } : { ...x, scen: null as Scenarios | null },
+    x.eligibility.status === "eligible" && x.tech
+      ? { ...x, scen: buildScenarios(x.tech.lastClose, x.fund, x.val, horizonYears, { ...opts, vol: x.tech.volAnnual }) }
+      : { ...x, scen: null as Scenarios | null },
   );
 }
 
@@ -100,12 +102,18 @@ export function qualify(
   }
   if (m === "upside" && (f.growth ?? 0) < 50) reasons.push("Growth below the universe median");
   if (x.scen?.available && (x.scen.expectedReturn ?? 0) < 0)
-    reasons.push(`Scenario model expects a decline (probability-weighted ${((x.scen.expectedReturn ?? 0) * 100).toFixed(0)}% over 12 months)`);
+    reasons.push(`Scenario model expects a decline (expected ${((x.scen.expectedReturn ?? 0) * 100).toFixed(0)}% over 12 months)`);
   if (m === "sip" && x.dip?.class === "value_trap") reasons.push("Fundamental deterioration signals");
   return reasons;
 }
 
-export function scoreAndQualify<T extends Analysed & { scen: Scenarios | null }>(items: T[], modes: Mode[], risk: RiskTolerance, preferSectors: string[] = []) {
+export function scoreAndQualify<T extends Analysed & { scen: Scenarios | null }>(
+  items: T[],
+  modes: Mode[],
+  risk: RiskTolerance,
+  preferSectors: string[] = [],
+  weights?: Partial<Record<Mode, Weights>>,
+) {
   const pool = items.filter((x) => x.eligibility.status === "eligible" && x.tech);
   const inputs: ScoringInput[] = pool.map((x) => ({ id: x.u.id, sector: x.u.sector, kind: "stock", tech: x.tech!, fund: x.fund, val: x.val, scen: x.scen }));
   const factors = computeFactors(inputs);
@@ -113,7 +121,7 @@ export function scoreAndQualify<T extends Analysed & { scen: Scenarios | null }>
     const scores: Partial<Record<Mode, ModeScore>> = {};
     const qualification: Partial<Record<Mode, { qualified: boolean; reasons: string[] }>> = {};
     for (const m of modes) {
-      const s = modeScore(factors[i], m, preferSectors.includes(x.u.sector) ? 5 : 0);
+      const s = modeScore(factors[i], m, preferSectors.includes(x.u.sector) ? 5 : 0, weights?.[m]);
       scores[m] = s;
       const reasons = qualify(m, { tech: x.tech!, dip: x.dip, scen: x.scen }, s, factors[i], risk);
       qualification[m] = { qualified: reasons.length === 0, reasons };

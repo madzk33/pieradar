@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 export type Mode = "sip" | "dip" | "upside";
 export type RunMode = Mode | "combined";
 
+/** Strategies from before the index-fund plan: still shown for saved runs and old tests, no longer offered. */
 export const MODE_INFO: Record<RunMode, { title: string; short: string; blurb: string }> = {
   sip: { title: "Smart SIP", short: "SIP", blurb: "Long-term, diversified core: business quality, financial strength, consistency and sensible valuations." },
   dip: { title: "Smart Dip", short: "Dip", blurb: "Quality companies trading well below recent highs, without signs that the business itself is deteriorating." },

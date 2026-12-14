@@ -145,7 +145,7 @@ export async function createRun(params: ResearchParams): Promise<string> {
   return id;
 }
 
-async function stageTracker(runId: string) {
+export async function stageTracker(runId: string) {
   const db = await getDb();
   const stages: { key: string; label: string; startedAt: string; finishedAt?: string; detail?: string }[] = [];
   const save = () => db.update(schema.researchRuns).set({ stages }).where(eq(schema.researchRuns.id, runId));
@@ -178,12 +178,15 @@ export async function executeRun(runId: string, params: ResearchParams): Promise
   }
 }
 
+/** Same calculation as a run, without saving one (its progress updates match no row). */
+export const computeAllocation = (params: ResearchParams) => research("", params);
+
 async function research(runId: string, p: ResearchParams): Promise<ResearchResult> {
   const stage = await stageTracker(runId);
   const modes: Mode[] = p.mode === "combined" ? (["sip", "dip", "upside"] as Mode[]).filter((m) => (p.split?.[m] ?? 0) > 0) : [p.mode];
   const profile = RISK_PROFILES[p.risk];
   const limitations: string[] = [
-    "News, catalysts, analyst revisions and management changes are not yet assessed (research step 2); those factors are left out of scores and the remaining weights are re-normalised.",
+    "News, catalysts, analyst revisions and management changes are not yet assessed (research step 2) and carry no weight in scores.",
     "Prices and fundamentals come from Yahoo Finance's free endpoints (unofficial, may be delayed or incomplete).",
     "Returns, volatility and correlations are measured in each stock's trading currency; currency moves against your base currency are not modelled.",
     "Index ETFs are not yet included in Smart SIP.",
